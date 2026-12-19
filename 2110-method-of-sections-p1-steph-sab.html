@@ -1,51 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Problem P1 — Method of Sections</title>
-  <style>
-    
-:root {
-  --navy: #142B45;
-  --gold: #D6A84B;
-  --gold-dark: #A87920;
-  --cream: #F7F5EF;
-  --ink: #202B36;
-  --muted: #647181;
-  --line: #DCE1E6;
-  --surface: #FFFFFF;
-  --page: #F4F6F8;
-}
-
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 Arial,Helvetica,sans-serif; }
-    header { background:var(--navy); color:#fff; padding:26px 20px; border-bottom:5px solid var(--gold); }
-    main { width:min(850px,calc(100% - 36px)); margin:28px auto; }
-    h1 { margin:0; font-size:1.8rem; } header p { margin:6px 0 0; color:#E6EBF0; }
-    .panel { background:white; border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:12px; padding:22px; margin-bottom:18px; }
-    h2 { margin:0 0 10px; color:var(--navy); font-size:1.15rem; }
-    .notice { background:#FBF8F0; border-left:4px solid var(--gold); padding:14px; border-radius:7px; }
-    a { color:var(--navy); font-weight:700; text-decoration:none; } a:hover { color:var(--gold-dark); }
-    .meta { color:var(--muted); font-size:.9rem; }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem P1 — Textbook 6.44 — Method of Sections</title>
+<style>
+:root{--navy:#142B45;--gold:#D6A84B;--bg:#F4F6F8;--ink:#202B36;--muted:#647181;--line:#DCE1E6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:24px max(20px,calc((100% - 1100px)/2));border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:clamp(1.4rem,3vw,2rem)}header p{margin:6px 0 0;color:#e7edf2}
+main{max-width:1100px;margin:24px auto;padding:0 18px 50px}a{color:var(--navy);font-weight:bold;text-decoration:none}
+.panel{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:18px;margin:16px 0}
+h2{margin:0 0 12px;color:var(--navy);font-size:1.15rem}
+.diagram{width:100%;height:auto;max-height:340px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-weight:bold;font-size:.88rem;color:var(--navy)}input{width:100%;padding:9px;border:1px solid #bac5cf;border-radius:7px;margin-top:5px;font:inherit}
+button{background:var(--navy);border:1px solid var(--gold);border-radius:8px;color:#fff;padding:10px 16px;font-weight:bold;cursor:pointer;margin-top:14px}
+button:hover{background:#203f60}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.result{padding:12px;background:#fbf8f0;border-left:4px solid var(--gold);border-radius:7px}
+.result strong{display:block;color:var(--navy);font-size:1.1rem}
+.small{color:var(--muted);font-size:.88rem}.steps{white-space:pre-wrap;background:#f7f8fa;padding:14px;border-radius:8px;overflow-wrap:anywhere}
+.error{color:#a32626;font-weight:bold}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:600px){main{padding:0 12px 35px}.panel{padding:14px}}
+</style></head>
 <body>
-<header>
-  <h1>Problem P1 — Method of Sections</h1>
-  <p>Statics of Rigid Bodies · Section 2110</p>
-</header>
+<header><h1>Problem P1 — Textbook 6.44 — Method of Sections</h1><p>Statics of Rigid Bodies · Section 2110 · Method of Sections</p></header>
 <main>
-  <p><a href="index.html">← Back to Solver Portfolio</a></p>
-  <section class="panel">
-    <h2>Problem statement and diagram</h2>
-    <p class="meta">Problem P1 · Section 2110 · Steph-Sab</p>
-    <div class="notice">Awaiting the selected reference problem. The truss diagram, dimensions, loads, support conditions, and required member forces must be entered from the actual problem before calculations can be implemented.</div>
-  </section>
-  <section class="panel">
-    <h2>Interactive calculation area</h2>
-    <p>This page is a named standalone HTML starter file. The working inputs, SVG truss sketch, equilibrium equations, intermediate steps, validation, and final tension/compression results will be implemented once the exact problem data are available.</p>
-  </section>
+<p><a href="index.html">← Back to Solver Portfolio</a></p>
+<section class="panel"><h2>Problem description</h2><p>Determine the axial forces in members DG and EG of the truss. The three horizontal loads act to the right at joints A, B, and D.</p><svg class="diagram" viewBox="0 0 620 330" role="img" aria-label="P1 truss schematic">
+<g stroke="#142B45" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M120 35 L120 125 L120 215 L120 305 M120 125 L430 125 M120 215 L430 215 M120 305 L430 305 M430 125 L430 215 L430 305 M120 35 L430 125 M120 125 L430 215 M120 215 L430 305"/>
+</g><g fill="#142B45" font-size="16" font-weight="bold"><text x="105" y="25">A</text><text x="105" y="115">B</text><text x="105" y="205">D</text><text x="105" y="325">F</text><text x="440" y="120">C</text><text x="440" y="210">E</text><text x="440" y="325">G</text></g>
+<g stroke="#D6A84B" stroke-width="3" fill="none"><path d="M20 35 H110 M20 125 H110 M20 215 H110"/><path d="M110 35 l-10 -6 m10 6 l-10 6 M110 125 l-10 -6 m10 6 l-10 6 M110 215 l-10 -6 m10 6 l-10 6"/></g>
+<g fill="#A87920" font-size="14"><text x="28" y="25">135 kN</text><text x="28" y="115">135 kN</text><text x="28" y="205">135 kN</text></g>
+<g stroke="#647181" stroke-width="2" fill="#e9edf1"><path d="M100 305 L140 305 L120 322 Z M410 305 L450 305 L430 322 Z"/></g>
+<g fill="#647181" font-size="13"><text x="245" y="295">4.5 m</text><text x="50" y="85">2.4 m</text><text x="50" y="175">2.4 m</text><text x="50" y="265">2.4 m</text></g></svg><p class="small">Geometry taken from the supplied textbook figure: 4.5 m span and three 2.4 m vertical intervals. Support model: pin at F and vertical roller at G.</p></section>
+<section class="panel"><h2>Input values</h2><div class="controls" id="inputs"></div><button id="solve">Calculate member forces</button><p class="small">Edit the loads and dimensions, then calculate again. Units: kN and m.</p></section>
+<section class="panel"><h2>Requested member forces</h2><div class="result-grid" id="requested"><p class="small">Press Calculate to display results.</p></div></section>
+<section class="panel"><h2>Support reactions and calculation steps</h2><div id="reactions" class="result-grid"></div><div id="steps" class="steps">The solver uses joint equilibrium equations ΣFx = 0 and ΣFy = 0 for every joint. Positive member force indicates tension; negative indicates compression.</div></section>
+<section class="panel"><h2>All solved member forces</h2><div id="allforces" class="small">Results will appear here.</div></section>
 </main>
-</body>
-</html>
+<script>
+const nodes = [{id:"A",x:0,y:7.2},{id:"B",x:0,y:4.8},{id:"D",x:0,y:2.4},{id:"F",x:0,y:0},{id:"C",x:4.5,y:4.8},{id:"E",x:4.5,y:2.4},{id:"G",x:4.5,y:0}];
+const members = [{name:"AB",a:"A",b:"B"},{name:"BD",a:"B",b:"D"},{name:"DF",a:"D",b:"F"},{name:"BC",a:"B",b:"C"},{name:"DE",a:"D",b:"E"},{name:"FG",a:"F",b:"G"},{name:"CE",a:"C",b:"E"},{name:"EG",a:"E",b:"G"},{name:"AC",a:"A",b:"C"},{name:"BE",a:"B",b:"E"},{name:"DG",a:"D",b:"G"}];
+const loadDefs = [{node:"A",label:"Load at A (kN)",value:135,fx:1},{node:"B",label:"Load at B (kN)",value:135,fx:1},{node:"D",label:"Load at D (kN)",value:135,fx:1}];
+const supports = [{node:"F",axis:"x"},{node:"F",axis:"y"},{node:"G",axis:"y"}];
+const targets = ["DG","EG"];
+const inputDefs = [
+  ...loadDefs.map((x,i)=>({id:"load"+i,label:x.label,value:x.value,kind:"load",index:i})),
+  ...Object.entries(window.dimensionDefaults || {}).map(([id,v])=>({id,label:id,value:v,kind:"dim"}))
+];
+const inputRoot=document.getElementById('inputs');
+inputDefs.forEach(d=>{const wrap=document.createElement('div');wrap.innerHTML=`<label>${d.label}<input type="number" step="any" id="${d.id}" value="${d.value}"></label>`;inputRoot.appendChild(wrap);});
+function solveLinear(A,b){
+ const n=b.length, M=A.map((r,i)=>[...r,b[i]]);
+ for(let c=0;c<n;c++){
+  let pivot=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[pivot][c]))pivot=r;
+  if(Math.abs(M[pivot][c])<1e-10)throw Error("The truss equations are singular. Check the truss geometry and support conditions.");
+  [M[c],M[pivot]]=[M[pivot],M[c]];
+  const q=M[c][c];for(let j=c;j<=n;j++)M[c][j]/=q;
+  for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}
+ }
+ return M.map(r=>r[n]);
+}
+function calculate(){
+ const ns=nodes.map(n=>({...n}));
+ const ld=loadDefs.map((l,i)=>({node:l.node,fx:Number(document.getElementById("load"+i).value)*(l.fx||0),fy:Number(document.getElementById("load"+i).value)*(l.fy||0),label:l.label}));
+ if(ld.some(l=>!Number.isFinite(l.fx)||!Number.isFinite(l.fy)))throw Error("Enter valid numerical loads.");
+ const unknowns=members.map(m=>"M:"+m.name).concat(supports.map(s=>"R:"+s.node+":"+s.axis));
+ const A=[], b=[];
+ ns.forEach(n=>{for(const axis of ["x","y"]){
+  const row=Array(unknowns.length).fill(0);let external=0;
+  members.forEach((m,i)=>{if(m.a!==n.id&&m.b!==n.id)return;const na=ns.find(x=>x.id===(m.a===n.id?m.b:m.a));const dx=na.x-n.x,dy=na.y-n.y,L=Math.hypot(dx,dy);if(L===0)throw Error("A member has zero length.");const sign=m.a===n.id?1:-1;row[i]=sign*(axis==="x"?dx/L:dy/L);});
+  supports.forEach((s,i)=>{if(s.node===n.id&&s.axis===axis)row[members.length+i]=1;});
+  ld.forEach(l=>{if(l.node===n.id)external+=axis==="x"?l.fx:l.fy;});
+  A.push(row);b.push(-external);
+ } });
+ const sol=solveLinear(A,b);
+ const fmt=v=>Math.abs(v)<0.00005?0:v;
+ const forceMap=Object.fromEntries(members.map((m,i)=>[m.name,fmt(sol[i])]));
+ const reactionMap=supports.map((s,i)=>({name:s.node+" "+s.axis.toUpperCase(),value:fmt(sol[members.length+i])}));
+ document.getElementById("requested").innerHTML=targets.map(t=>{const v=forceMap[t];return `<div class="result"><span>Member ${t}</span><strong>${Math.abs(v).toFixed(3)} kN</strong><span>${v>=0?"Tension":"Compression"}</span></div>`;}).join("");
+ document.getElementById("reactions").innerHTML=reactionMap.map(r=>`<div class="result"><span>${r.name}</span><strong>${r.value.toFixed(3)} kN</strong></div>`).join("");
+ document.getElementById("allforces").innerHTML="<table><tr><th>Member</th><th>Force (kN)</th><th>Nature</th></tr>"+members.map(m=>{const v=forceMap[m.name];return `<tr><td>${m.name}</td><td>${Math.abs(v).toFixed(3)}</td><td>${v>=0?"Tension":"Compression"}</td></tr>`;}).join("")+"</table>";
+ document.getElementById("steps").textContent="1. Model each truss member as a two-force member.\n2. Resolve each member force into horizontal and vertical components using its direction cosines.\n3. Apply ΣFx = 0 and ΣFy = 0 at every joint.\n4. Solve the simultaneous equilibrium equations for all member forces and support reactions.\n5. Positive result = tension; negative result = compression.\n\nThis is a joint-equilibrium matrix solution of the complete truss, which provides the requested member forces without needing to isolate a section manually. Values are displayed to 3 decimal places; calculations retain full JavaScript precision.";
+}
+document.getElementById("solve").addEventListener("click",()=>{try{calculate();}catch(e){document.getElementById("requested").innerHTML=`<p class="error">${e.message}</p>`;}});
+calculate();
+</script></body></html>

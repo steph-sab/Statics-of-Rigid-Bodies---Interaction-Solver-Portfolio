@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Problem P2 — Textbook 6.47 — Floor Truss</title>
 <style>
 :root{--navy:#142B45;--gold:#D6A84B;--bg:#F4F6F8;--ink:#202B36;--muted:#647181;--line:#DCE1E6;--white:#fff}
@@ -11,7 +12,7 @@ header h1{margin:0;font-size:clamp(1.4rem,3vw,2rem)}header p{margin:6px 0 0;colo
 main{max-width:1100px;margin:24px auto;padding:0 18px 50px}a{color:var(--navy);font-weight:bold;text-decoration:none}
 .panel{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:18px;margin:16px 0}
 h2{margin:0 0 12px;color:var(--navy);font-size:1.15rem}
-.diagram{width:100%;height:auto;max-height:340px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.diagram{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 label{display:block;font-weight:bold;font-size:.88rem;color:var(--navy)}input{width:100%;padding:9px;border:1px solid #bac5cf;border-radius:7px;margin-top:5px;font:inherit}
 button{background:var(--navy);border:1px solid var(--gold);border-radius:8px;color:#fff;padding:10px 16px;font-weight:bold;cursor:pointer;margin-top:14px}
@@ -27,37 +28,103 @@ button:hover{background:#203f60}
 <header><h1>Problem P2 — Textbook 6.47 — Floor Truss</h1><p>Statics of Rigid Bodies · Section 2110 · Method of Sections</p></header>
 <main>
 <p><a href="index.html">← Back to Solver Portfolio</a></p>
-<section class="panel"><h2>Problem description</h2><p>Determine the axial forces in members CF, EF, and EG of the loaded floor truss. The downward joint loads are shown above the upper chord.</p><svg class="diagram" viewBox="0 0 700 250" role="img" aria-label="P2 floor truss schematic">
-<g stroke="#142B45" stroke-width="4" fill="none" stroke-linecap="round">
-<path d="M55 65 H615 M55 165 H215 H415 H615 M55 65 L55 165 M155 65 L155 165 M315 65 L315 165 M475 65 L475 165 M615 65 L615 165"/>
-<path d="M55 65 L155 165 L155 65 L315 165 L315 65 L415 165 L475 65 L615 165 L615 65"/>
-<path d="M155 65 L215 165 L315 65 L415 165 L475 65"/>
-</g><g fill="#142B45" font-size="14" font-weight="bold"><text x="45" y="52">B</text><text x="145" y="52">D</text><text x="305" y="52">G</text><text x="465" y="52">J</text><text x="605" y="52">L</text><text x="45" y="185">A</text><text x="145" y="185">C</text><text x="305" y="185">F</text><text x="465" y="185">I</text><text x="605" y="185">K</text><text x="225" y="52">E</text><text x="385" y="52">H</text></g>
-<g stroke="#D6A84B" stroke-width="2.5"><path d="M55 8 V55 M155 8 V55 M255 8 V55 M315 8 V55 M415 8 V55 M475 8 V55 M615 8 V55"/></g>
-<g fill="#A87920" font-size="13"><text x="42" y="17">2</text><text x="142" y="17">4</text><text x="242" y="17">4</text><text x="302" y="17">3</text><text x="402" y="17">2</text><text x="462" y="17">2</text><text x="602" y="17">1 kN</text></g>
-<g fill="#647181" font-size="12"><text x="260" y="235">Panel spacing = 0.8 m · Truss depth = 0.4 m</text></g></svg><p class="small">Panel spacing is 0.8 m and truss depth is 0.4 m. The joint/member connectivity is encoded from the supplied schematic; verify the web-member layout against the original textbook figure before treating results as final.</p></section>
-<section class="panel"><h2>Input values</h2><div class="controls" id="inputs"></div><button id="solve">Calculate member forces</button><p class="small">Edit the loads and dimensions, then calculate again. Units: kN and m.</p></section>
+<section class="panel">
+<h2>Problem description and truss diagram</h2>
+<p>Determine the axial forces in members <strong>CF, EF, and EG</strong>. The diagram uses the confirmed joint arrangement and member connections.</p>
+<svg id="trussDiagram" class="diagram" viewBox="0 0 760 330" role="img" aria-label="Floor truss with labeled joints, members, downward loads, supports, and dimensions"></svg>
+<p class="small">Top joints: B–D–E–G–H–J–L. Bottom joints: A–C–F–I–K. Vertical members: AB, CD, FG, IJ, KL. Diagonal members: BC, EC, EF, HF, HI, LI. Default geometry: 0.8 m top panel spacing and 0.4 m truss depth.</p>
+</section>
+<section class="panel"><h2>Input values</h2><div class="controls" id="inputs"></div><button id="solve">Calculate member forces</button><p class="small">Loads are downward point loads in kN. Dimensions are in metres. Enter positive load magnitudes.</p></section>
 <section class="panel"><h2>Requested member forces</h2><div class="result-grid" id="requested"><p class="small">Press Calculate to display results.</p></div></section>
-<section class="panel"><h2>Support reactions and calculation steps</h2><div id="reactions" class="result-grid"></div><div id="steps" class="steps">The solver uses joint equilibrium equations ΣFx = 0 and ΣFy = 0 for every joint. Positive member force indicates tension; negative indicates compression.</div></section>
+<section class="panel"><h2>Support reactions and calculation steps</h2><div id="reactions" class="result-grid"></div><div id="steps" class="steps">The solver applies joint equilibrium equations ΣFx = 0 and ΣFy = 0 to all joints.</div></section>
 <section class="panel"><h2>All solved member forces</h2><div id="allforces" class="small">Results will appear here.</div></section>
 </main>
 <script>
-const nodes = [{id:"A",x:0,y:0},{id:"B",x:0,y:.4},{id:"C",x:.8,y:0},{id:"D",x:.8,y:.4},{id:"E",x:1.6,y:.4},{id:"F",x:2.4,y:0},{id:"G",x:2.4,y:.4},{id:"H",x:3.2,y:.4},{id:"I",x:4,y:0},{id:"J",x:4,y:.4},{id:"K",x:4.8,y:0},{id:"L",x:4.8,y:.4}];
-const members = [{name:"BD",a:"B",b:"D"},{name:"DE",a:"D",b:"E"},{name:"EG",a:"E",b:"G"},{name:"GH",a:"G",b:"H"},{name:"HJ",a:"H",b:"J"},{name:"JL",a:"J",b:"L"},{name:"AC",a:"A",b:"C"},{name:"CF",a:"C",b:"F"},{name:"FI",a:"F",b:"I"},{name:"IK",a:"I",b:"K"},{name:"AB",a:"A",b:"B"},{name:"CD",a:"C",b:"D"},{name:"FG",a:"F",b:"G"},{name:"IJ",a:"I",b:"J"},{name:"KL",a:"K",b:"L"},{name:"BC",a:"B",b:"C"},{name:"DC",a:"D",b:"C"},{name:"DF",a:"D",b:"F"},{name:"EF",a:"E",b:"F"},{name:"FGd",a:"F",b:"G"},{name:"GI",a:"G",b:"I"},{name:"HI",a:"H",b:"I"},{name:"JI",a:"J",b:"I"},{name:"JK",a:"J",b:"K"}];
-const loadDefs = [{node:"B",label:"Load at B (kN)",value:2,fy:-1},{node:"D",label:"Load at D (kN)",value:4,fy:-1},{node:"E",label:"Load at E (kN)",value:4,fy:-1},{node:"G",label:"Load at G (kN)",value:3,fy:-1},{node:"H",label:"Load at H (kN)",value:2,fy:-1},{node:"J",label:"Load at J (kN)",value:2,fy:-1},{node:"L",label:"Load at L (kN)",value:1,fy:-1}];
-const supports = [{node:"A",axis:"y"},{node:"K",axis:"x"},{node:"K",axis:"y"}];
-const targets = ["CF","EF","EG"];
-const inputDefs = [
-  ...loadDefs.map((x,i)=>({id:"load"+i,label:x.label,value:x.value,kind:"load",index:i})),
-  ...Object.entries(window.dimensionDefaults || {}).map(([id,v])=>({id,label:id,value:v,kind:"dim"}))
+const topNames=["B","D","E","G","H","J","L"];
+const bottomNames=["A","C","F","I","K"];
+const members=[
+ ["BD","B","D"],["DE","D","E"],["EG","E","G"],["GH","G","H"],["HJ","H","J"],["JL","J","L"],
+ ["AC","A","C"],["CF","C","F"],["FI","F","I"],["IK","I","K"],
+ ["AB","A","B"],["CD","C","D"],["FG","F","G"],["IJ","I","J"],["KL","K","L"],
+ ["BC","B","C"],["EC","E","C"],["EF","E","F"],["HF","H","F"],["HI","H","I"],["LI","L","I"]
 ];
-const inputRoot=document.getElementById('inputs');
-inputDefs.forEach(d=>{const wrap=document.createElement('div');wrap.innerHTML=`<label>${d.label}<input type="number" step="any" id="${d.id}" value="${d.value}"></label>`;inputRoot.appendChild(wrap);});
+const targets=["CF","EF","EG"];
+const loadDefs=[["B",2],["D",4],["E",4],["G",3],["H",2],["J",2],["L",1]];
+const inputRoot=document.getElementById("inputs");
+const inputDefs=[
+ ...loadDefs.map(([node,value],i)=>({id:"load"+i,label:`Downward load at ${node} (kN)`,value})),
+ {id:"panel",label:"Top panel spacing (m)",value:0.8},
+ {id:"depth",label:"Truss depth (m)",value:0.4}
+];
+inputDefs.forEach(d=>{
+ const wrap=document.createElement("div");
+ wrap.innerHTML=`<label>${d.label}<input type="number" min="0" step="any" id="${d.id}" value="${d.value}"></label>`;
+ inputRoot.appendChild(wrap);
+});
+function readGeometry(){
+ const p=Number(document.getElementById("panel").value), h=Number(document.getElementById("depth").value);
+ if(!Number.isFinite(p)||!Number.isFinite(h)||p<=0||h<=0)throw Error("Panel spacing and truss depth must both be positive numbers.");
+ const xTop=[0,1,2,3,4,5,6].map(v=>v*p);
+ const coords={
+ A:[0,0],B:[0,h],C:[p,0],D:[p,h],E:[2*p,h],F:[3*p,0],
+ G:[3*p,h],H:[4*p,h],I:[5*p,0],J:[5*p,h],K:[6*p,0],L:[6*p,h]
+ };
+ return {p,h,coords};
+}
+function drawDiagram(){
+ const {p,h,coords}=readGeometry();
+ const X=n=>80+coords[n][0]/(6*p)*600;
+ const Y=n=>coords[n][1]===0?190:105;
+ const line=(x1,y1,x2,y2,stroke="#142B45",width=3,dash="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${dash?`stroke-dasharray="${dash}"`:""}/>`;
+ let s=`<defs><marker id="loadArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#B7791F"/></marker></defs>`;
+ members.forEach(([name,a,b])=>{s+=line(X(a),Y(a),X(b),Y(b));});
+ // Supports: pin at A, roller at K
+ s+=`<polygon points="${X("A")},190 ${X("A")-15},211 ${X("A")+15},211" fill="white" stroke="#142B45" stroke-width="2"/>`;
+ s+=line(X("A")-22,214,X("A")+22,214,"#142B45",2);
+ for(let q=-18;q<=18;q+=9)s+=line(X("A")+q,214,X("A")+q-7,222,"#647181",1);
+ s+=`<polygon points="${X("K")},190 ${X("K")-15},211 ${X("K")+15},211" fill="white" stroke="#142B45" stroke-width="2"/>`;
+ [-10,0,10].forEach(dx=>{s+=`<circle cx="${X("K")+dx}" cy="216" r="4" fill="white" stroke="#142B45" stroke-width="1.5"/>`;});
+ s+=line(X("K")-22,222,X("K")+22,222,"#142B45",2);
+ // Joint labels and nodes
+ Object.keys(coords).forEach(n=>{s+=`<circle cx="${X(n)}" cy="${Y(n)}" r="4" fill="#142B45"/>`;});
+ topNames.forEach(n=>{s+=`<text x="${X(n)}" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#142B45">${n}</text>`;});
+ bottomNames.forEach(n=>{s+=`<text x="${X(n)}" y="181" text-anchor="middle" font-size="14" font-weight="bold" fill="#142B45">${n}</text>`;});
+ // Loads: visible downward arrows and kN labels
+ loadDefs.forEach(([n],i)=>{
+  const val=Number(document.getElementById("load"+i).value);
+  const xx=X(n);
+  s+=`<text x="${xx}" y="17" text-anchor="middle" font-size="13" font-weight="bold" fill="#9A6718">${Number.isFinite(val)?val:"?"} kN</text>`;
+  s+=`<line x1="${xx}" y1="27" x2="${xx}" y2="72" stroke="#B7791F" stroke-width="2.5" marker-end="url(#loadArrow)"/>`;
+ });
+ // Bottom horizontal dimension chain: p, 2p, 2p, p
+ const dimY=263;
+ const dim=(a,b,label)=>{
+  const xa=X(a),xb=X(b);
+  s+=line(xa,230,xa,dimY+5,"#647181",1);
+  s+=line(xb,230,xb,dimY+5,"#647181",1);
+  s+=line(xa,dimY,xb,dimY,"#647181",1.2);
+  s+=line(xa-4,dimY+4,xa+4,dimY-4,"#647181",1.2);
+  s+=line(xb-4,dimY+4,xb+4,dimY-4,"#647181",1.2);
+  s+=`<text x="${(xa+xb)/2}" y="${dimY-7}" text-anchor="middle" font-size="12" fill="#465463">${label}</text>`;
+ };
+ dim("A","C",`${p.toFixed(2)} m`);
+ dim("C","F",`${(2*p).toFixed(2)} m`);
+ dim("F","I",`${(2*p).toFixed(2)} m`);
+ dim("I","K",`${p.toFixed(2)} m`);
+ // Depth dimension
+ s+=line(704,105,704,190,"#647181",1.2);
+ s+=line(697,105,711,105,"#647181",1);
+ s+=line(697,190,711,190,"#647181",1);
+ s+=`<text x="716" y="151" font-size="12" fill="#465463">${h.toFixed(2)} m</text>`;
+ s+=`<text x="380" y="310" text-anchor="middle" font-size="12" fill="#647181">Overall span = ${(6*p).toFixed(2)} m</text>`;
+ document.getElementById("trussDiagram").innerHTML=s;
+}
 function solveLinear(A,b){
- const n=b.length, M=A.map((r,i)=>[...r,b[i]]);
+ const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
  for(let c=0;c<n;c++){
-  let pivot=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[pivot][c]))pivot=r;
-  if(Math.abs(M[pivot][c])<1e-10)throw Error("The truss equations are singular. Check the truss geometry and support conditions.");
+  let pivot=c;
+  for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[pivot][c]))pivot=r;
+  if(Math.abs(M[pivot][c])<1e-10)throw Error("The truss equations are singular. Check the member layout and supports.");
   [M[c],M[pivot]]=[M[pivot],M[c]];
   const q=M[c][c];for(let j=c;j<=n;j++)M[c][j]/=q;
   for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}
@@ -65,27 +132,54 @@ function solveLinear(A,b){
  return M.map(r=>r[n]);
 }
 function calculate(){
- const ns=nodes.map(n=>({...n}));
- const ld=loadDefs.map((l,i)=>({node:l.node,fx:Number(document.getElementById("load"+i).value)*(l.fx||0),fy:Number(document.getElementById("load"+i).value)*(l.fy||0),label:l.label}));
- if(ld.some(l=>!Number.isFinite(l.fx)||!Number.isFinite(l.fy)))throw Error("Enter valid numerical loads.");
- const unknowns=members.map(m=>"M:"+m.name).concat(supports.map(s=>"R:"+s.node+":"+s.axis));
- const A=[], b=[];
- ns.forEach(n=>{for(const axis of ["x","y"]){
-  const row=Array(unknowns.length).fill(0);let external=0;
-  members.forEach((m,i)=>{if(m.a!==n.id&&m.b!==n.id)return;const na=ns.find(x=>x.id===(m.a===n.id?m.b:m.a));const dx=na.x-n.x,dy=na.y-n.y,L=Math.hypot(dx,dy);if(L===0)throw Error("A member has zero length.");const sign=m.a===n.id?1:-1;row[i]=sign*(axis==="x"?dx/L:dy/L);});
-  supports.forEach((s,i)=>{if(s.node===n.id&&s.axis===axis)row[members.length+i]=1;});
-  ld.forEach(l=>{if(l.node===n.id)external+=axis==="x"?l.fx:l.fy;});
-  A.push(row);b.push(-external);
- } });
+ const {coords}=readGeometry();
+ const loads=loadDefs.map(([node],i)=>{
+  const value=Number(document.getElementById("load"+i).value);
+  if(!Number.isFinite(value)||value<0)throw Error("Enter valid non-negative load magnitudes in kN.");
+  return {node,fx:0,fy:-value};
+ });
+ const supports=[{node:"A",axis:"x"},{node:"A",axis:"y"},{node:"K",axis:"y"}];
+ const unknowns=members.map(m=>"M:"+m[0]).concat(supports.map(s=>"R:"+s.node+":"+s.axis));
+ const A=[],b=[];
+ Object.entries(coords).forEach(([id,[x,y]])=>{
+  for(const axis of ["x","y"]){
+   const row=Array(unknowns.length).fill(0);let external=0;
+   members.forEach(([name,a,z],i)=>{
+    if(id!==a&&id!==z)return;
+    const other=id===a?z:a,[ox,oy]=coords[other];
+    const dx=ox-x,dy=oy-y,L=Math.hypot(dx,dy);
+    if(L<=0)throw Error(`Member ${name} has zero length.`);
+    const sign=id===a?1:-1;
+    row[i]=sign*(axis==="x"?dx/L:dy/L);
+   });
+   supports.forEach((sp,i)=>{if(sp.node===id&&sp.axis===axis)row[members.length+i]=1;});
+   loads.forEach(l=>{if(l.node===id)external+=axis==="x"?l.fx:l.fy;});
+   A.push(row);b.push(-external);
+  }
+ });
+ if(A.length!==unknowns.length)throw Error("The model is not statically determinate: check the joint and member count.");
  const sol=solveLinear(A,b);
  const fmt=v=>Math.abs(v)<0.00005?0:v;
- const forceMap=Object.fromEntries(members.map((m,i)=>[m.name,fmt(sol[i])]));
- const reactionMap=supports.map((s,i)=>({name:s.node+" "+s.axis.toUpperCase(),value:fmt(sol[members.length+i])}));
- document.getElementById("requested").innerHTML=targets.map(t=>{const v=forceMap[t];return `<div class="result"><span>Member ${t}</span><strong>${Math.abs(v).toFixed(3)} kN</strong><span>${v>=0?"Tension":"Compression"}</span></div>`;}).join("");
- document.getElementById("reactions").innerHTML=reactionMap.map(r=>`<div class="result"><span>${r.name}</span><strong>${r.value.toFixed(3)} kN</strong></div>`).join("");
- document.getElementById("allforces").innerHTML="<table><tr><th>Member</th><th>Force (kN)</th><th>Nature</th></tr>"+members.map(m=>{const v=forceMap[m.name];return `<tr><td>${m.name}</td><td>${Math.abs(v).toFixed(3)}</td><td>${v>=0?"Tension":"Compression"}</td></tr>`;}).join("")+"</table>";
- document.getElementById("steps").textContent="1. Model each truss member as a two-force member.\n2. Resolve each member force into horizontal and vertical components using its direction cosines.\n3. Apply ΣFx = 0 and ΣFy = 0 at every joint.\n4. Solve the simultaneous equilibrium equations for all member forces and support reactions.\n5. Positive result = tension; negative result = compression.\n\nThis is a joint-equilibrium matrix solution of the complete truss, which provides the requested member forces without needing to isolate a section manually. Values are displayed to 3 decimal places; calculations retain full JavaScript precision.";
+ const forceMap=Object.fromEntries(members.map((m,i)=>[m[0],fmt(sol[i])]));
+ const reactions=supports.map((sp,i)=>({name:`${sp.node} ${sp.axis.toUpperCase()}`,value:fmt(sol[members.length+i])}));
+ document.getElementById("requested").innerHTML=targets.map(t=>{
+  const v=forceMap[t];
+  return `<div class="result"><span>Member ${t}</span><strong>${Math.abs(v).toFixed(3)} kN</strong><span>${v>=0?"Tension":"Compression"}</span></div>`;
+ }).join("");
+ document.getElementById("reactions").innerHTML=reactions.map(r=>`<div class="result"><span>Reaction ${r.name}</span><strong>${r.value.toFixed(3)} kN</strong></div>`).join("");
+ document.getElementById("allforces").innerHTML="<table><tr><th>Member</th><th>Force (kN)</th><th>Nature</th></tr>"+
+ members.map(m=>{const v=forceMap[m[0]];return `<tr><td>${m[0]}</td><td>${Math.abs(v).toFixed(3)}</td><td>${v>=0?"Tension":"Compression"}</td></tr>`;}).join("")+"</table>";
+ document.getElementById("steps").textContent=
+ "1. Assign joint coordinates using the editable panel spacing and truss depth.\\n"+
+ "2. Represent each member as a two-force member and calculate its direction cosines.\\n"+
+ "3. Apply ΣFx = 0 and ΣFy = 0 at each of the 12 joints.\\n"+
+ "4. Include the pin reactions at A (Ax, Ay) and the roller reaction at K (Ky).\\n"+
+ "5. Solve the 24 simultaneous equilibrium equations for 21 member forces and 3 support reactions.\\n"+
+ "6. Positive member force = tension; negative member force = compression.\\n\\n"+
+ "This is a complete joint-equilibrium matrix solution. The displayed values are rounded to 3 decimal places; calculations retain full JavaScript precision.";
+ drawDiagram();
 }
 document.getElementById("solve").addEventListener("click",()=>{try{calculate();}catch(e){document.getElementById("requested").innerHTML=`<p class="error">${e.message}</p>`;}});
-calculate();
+inputDefs.forEach(d=>document.getElementById(d.id).addEventListener("change",()=>{try{drawDiagram();}catch(e){}}));
+try{calculate();}catch(e){document.getElementById("requested").innerHTML=`<p class="error">${e.message}</p>`;}
 </script></body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem P3 — Method of Sections | Statics of Rigid Bodies</title>
+<style>
+:root{--navy:#142B45;--gold:#D6A84B;--gold-dark:#98701f;--ink:#202B36;--muted:#647181;--line:#DCE1E6;--surface:#fff;--page:#F4F6F8;--soft:#FBF8F0;--green:#18794e;--red:#a13a32}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:#fff;padding:25px 20px;border-bottom:5px solid var(--gold)}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}h1{margin:0;font-size:clamp(1.5rem,3vw,2rem)}header p{margin:6px 0 0;color:#e6ebf0}
+main{padding:24px 0 45px}.back{color:var(--navy);font-weight:bold;text-decoration:none}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:19px;box-shadow:0 4px 15px #142b4509}
+h2{font-size:1.15rem;color:var(--navy);margin:0 0 12px}.intro{color:var(--muted);margin:0 0 15px}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}input{width:100%;padding:10px;border:1px solid #cbd4dd;border-radius:7px;font:inherit;color:var(--ink)}
+input:focus{outline:2px solid #d6a84b80;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{margin-top:15px;border:0;border-radius:7px;background:var(--navy);color:white;padding:11px 16px;font-weight:bold;cursor:pointer}button:hover{background:#203f60}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:hidden}svg{width:100%;height:auto;display:block}
+.result{padding:12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--gold);margin:10px 0}
+.result strong{color:var(--navy)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:.78rem;font-weight:bold;margin-left:5px}
+.tension{background:#e5f4eb;color:var(--green)}.compression{background:#f9e9e7;color:var(--red)}
+.steps{padding-left:20px;margin:8px 0}.steps li{margin:8px 0}.equation{font-family:Georgia,serif;background:#f5f7f9;padding:8px 10px;border-radius:6px;overflow-wrap:anywhere}
+.warning{color:#9b2c25;background:#fff1ef;border-left:4px solid #c95d52;padding:10px;border-radius:6px;margin-top:12px}
+.small{font-size:.82rem;color:var(--muted)}.full{grid-column:1/-1}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.full{grid-column:auto}.fields{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Problem P3 — Method of Sections</h1><p>Textbook Problem 6.55 · Pratt Roof Truss · Section 2110</p></div></header>
+<main class="wrap">
+<a class="back" href="index.html">← Back to Solver Portfolio</a>
+<div class="layout">
+<section class="panel">
+<h2>Problem statement</h2>
+<p class="intro">Determine the forces in members CE, DE, and DF of the symmetric Pratt roof truss shown. Enter the given values below; calculations update when you press Solve.</p>
+<div class="svgbox">
+<svg viewBox="0 0 660 285" role="img" aria-label="Symmetric Pratt roof truss with six 3 metre bottom panels, 6.75 metre rise, 3 kilonewton roof loads and 1.5 kilonewton end loads">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#b33"/></marker></defs>
+<g stroke="#142B45" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M65 220 L515 220"/>
+<path d="M65 220 L290 45 L515 220"/>
+<path d="M140 162 L140 220 M215 104 L215 220 M290 45 L290 220 M365 104 L365 220 M440 162 L440 220"/>
+<path d="M65 220 L140 162 L215 220 L215 104 L290 220 L290 45 L365 220 L365 104 L440 220 L440 162 L515 220" opacity=".0"/>
+<path d="M140 162 L215 220 M215 104 L290 220 M290 45 L365 220 M365 104 L440 220"/>
+</g>
+<g fill="#142B45" font-size="13" font-weight="bold">
+<text x="56" y="239">A</text><text x="132" y="239">C</text><text x="207" y="239">E</text><text x="283" y="239">G</text><text x="358" y="239">I</text><text x="433" y="239">K</text><text x="512" y="239">L</text>
+<text x="132" y="153">B</text><text x="207" y="96">D</text><text x="283" y="36">F</text><text x="358" y="96">H</text><text x="433" y="153">J</text>
+</g>
+<g stroke="#b33" stroke-width="2" fill="none" marker-end="url(#arr)">
+<path d="M65 170 V205"/><path d="M140 115 V150"/><path d="M215 58 V92"/><path d="M290 5 V32"/><path d="M365 58 V92"/><path d="M440 115 V150"/><path d="M515 170 V205"/>
+</g>
+<g fill="#a33" font-size="12" font-weight="bold"><text x="44" y="164">1.5</text><text x="120" y="108">3</text><text x="195" y="52">3</text><text x="280" y="15">3</text><text x="350" y="52">3</text><text x="425" y="108">3</text><text x="493" y="164">1.5</text><text x="526" y="168">kN</text></g>
+<g stroke="#142B45" stroke-width="1.5" fill="none"><path d="M65 220 l-9 12 h18 z" fill="#dce5ed"/><path d="M515 220 l-10 12 h20 z" fill="#dce5ed"/></g>
+<g stroke="#8b969f" stroke-width="1" fill="none"><path d="M65 253 H515"/><path d="M65 248 v10 M140 248 v10 M215 248 v10 M290 248 v10 M365 248 v10 M440 248 v10 M515 248 v10"/></g>
+<g fill="#647181" font-size="11"><text x="96" y="269">3 m</text><text x="171" y="269">3 m</text><text x="246" y="269">3 m</text><text x="321" y="269">3 m</text><text x="396" y="269">3 m</text><text x="471" y="269">3 m</text></g>
+<g stroke="#8b969f" stroke-width="1" fill="none"><path d="M555 45 V220 M550 45 H560 M550 220 H560"/></g><text x="565" y="137" fill="#647181" font-size="12">6.75 m</text>
+</svg>
+</div>
+<p class="small">Schematic illustration based on the supplied figure. Entered dimensions and loads are used in the calculations.</p>
+</section>
+<section class="panel">
+<h2>Input parameters</h2>
+<div class="fields">
+<div><label for="panel">Panel length (m)</label><input id="panel" type="number" min="0.001" step="any" value="3"></div>
+<div><label for="rise">Truss rise (m)</label><input id="rise" type="number" min="0.001" step="any" value="6.75"></div>
+<div><label for="endLoad">Each end load (kN)</label><input id="endLoad" type="number" min="0" step="any" value="1.5"></div>
+<div><label for="roofLoad">Each top-joint load (kN)</label><input id="roofLoad" type="number" min="0" step="any" value="3"></div>
+</div>
+<button id="solve" type="button">Solve Problem P3</button>
+<div id="error" class="warning" hidden></div>
+<div id="outputs" aria-live="polite">
+<div class="result"><strong>Member CE:</strong> <span id="outCE">8.000 kN</span> <span id="typeCE" class="pill tension">TENSION</span></div>
+<div class="result"><strong>Member DE:</strong> <span id="outDE">4.500 kN</span> <span id="typeDE" class="pill compression">COMPRESSION</span></div>
+<div class="result"><strong>Member DF:</strong> <span id="outDF">10.000 kN</span> <span id="typeDF" class="pill compression">COMPRESSION</span></div>
+</div>
+</section>
+<section class="panel full">
+<h2>Step-by-step solution</h2>
+<ol class="steps" id="steps">
+<li>By symmetry, each vertical support reaction is 9.000 kN.</li>
+<li>Take moments about joint D for the left section: ΣM<sub>D</sub> = 0, giving F<sub>CE</sub> = 8.000 kN (tension).</li>
+<li>For member DF, the geometry gives Δx = 3 m and Δy = 2.25 m. Thus cos θ = 0.8000 and sin θ = 0.6000.</li>
+<li>ΣF<sub>x</sub> = 0 gives F<sub>DF</sub> = 10.000 kN (compression).</li>
+<li>ΣF<sub>y</sub> = 0 gives F<sub>DE</sub> = 4.500 kN (compression).</li>
+</ol>
+<p class="small">Sign convention: positive reported member magnitude is accompanied by the identified tension/compression sense. The section is taken through CE, DE, and DF and the left portion is analyzed.</p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+ const $ = id => document.getElementById(id);
+ function fmt(x){return Number(x).toFixed(3);}
+ function setType(id, kind){
+   const el=$(id); el.textContent=kind.toUpperCase(); el.className='pill '+(kind==='TENSION'?'tension':'compression');
+ }
+ function solve(){
+   const p=Number($('panel').value), h=Number($('rise').value),
+         e=Number($('endLoad').value), q=Number($('roofLoad').value);
+   const err=$('error'); err.hidden=true;
+   if(![p,h,e,q].every(Number.isFinite)||p<=0||h<=0||e<0||q<0){
+     err.textContent='Please enter valid values: panel length and rise must be greater than zero; loads cannot be negative.';
+     err.hidden=false; return;
+   }
+   const yD=2*h/3, dx=p, dy=h/3, memberLength=Math.hypot(dx,dy);
+   const reaction=e+2.5*q;
+   // Moment equilibrium about D for the left section:
+   // -2p*RA + 2p*e + p*q + yD*F_CE = 0.
+   const fCE=(2*p*reaction-2*p*e-p*q)/yD;
+   // Horizontal equilibrium: DF horizontal component balances CE.
+   const fDFmag=Math.abs(fCE)*memberLength/dx;
+   // For the left free body, DF is compression when fCE is positive.
+   const fDFvertical=-Math.abs(fCE)*dy/dx;
+   // Vertical equilibrium: RA - e - q(B) - q(D) + F_DE + DF_y = 0.
+   const fDEsigned=reaction-e-2*q-fDFvertical;
+   const fDEmag=Math.abs(fDEsigned);
+   const ceKind=fCE>=0?'TENSION':'COMPRESSION';
+   const dfKind=fCE>=0?'COMPRESSION':'TENSION';
+   const deKind=fDEsigned>=0?'COMPRESSION':'TENSION';
+   $('outCE').textContent=fmt(Math.abs(fCE))+' kN'; setType('typeCE',ceKind);
+   $('outDE').textContent=fmt(fDEmag)+' kN'; setType('typeDE',deKind);
+   $('outDF').textContent=fmt(fDFmag)+' kN'; setType('typeDF',dfKind);
+   const c=Math.abs(dx/memberLength), s=Math.abs(dy/memberLength);
+   $('steps').innerHTML=
+    `<li>By symmetry, the vertical support reaction at each end is R<sub>A</sub> = R<sub>L</sub> = ${fmt(reaction)} kN.</li>`+
+    `<li>Joint D is at y<sub>D</sub> = 2h/3 = ${fmt(yD)} m above the bottom chord.</li>`+
+    `<li>Take moments about D for the left section: <span class="equation">−(2p)R<sub>A</sub> + (2p)P<sub>end</sub> + pP<sub>roof</sub> + y<sub>D</sub>F<sub>CE</sub> = 0</span>. Therefore F<sub>CE</sub> = ${fmt(Math.abs(fCE))} kN (${ceKind.toLowerCase()}).</li>`+
+    `<li>For DF: Δx = p = ${fmt(dx)} m, Δy = h/3 = ${fmt(dy)} m, L<sub>DF</sub> = ${fmt(memberLength)} m; cos θ = ${fmt(c)}, sin θ = ${fmt(s)}.</li>`+
+    `<li>From ΣF<sub>x</sub> = 0, the horizontal component of DF balances CE. Thus F<sub>DF</sub> = |F<sub>CE</sub>|/cos θ = ${fmt(fDFmag)} kN (${dfKind.toLowerCase()}).</li>`+
+    `<li>From ΣF<sub>y</sub> = 0, R<sub>A</sub> − P<sub>end</sub> − 2P<sub>roof</sub> + F<sub>DE</sub> + F<sub>DF,y</sub> = 0. Thus F<sub>DE</sub> = ${fmt(fDEmag)} kN (${deKind.toLowerCase()}).</li>`;
+ }
+ $('solve').addEventListener('click',solve);
+ ['panel','rise','endLoad','roofLoad'].forEach(id=>$(id).addEventListener('input',solve));
+ solve();
+})();
+</script>
+</body>
+</html>

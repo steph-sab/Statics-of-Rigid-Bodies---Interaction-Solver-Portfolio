@@ -913,10 +913,7 @@ function calculate() {
           It accounts for the member direction at each joint.
         */
 
-        const sign=member.a===node.id?1:-1;
-
-        row[index]=sign*(axis==="x"?dx/length:dy/length);
-
+        row[index]=(axis==="x"?dx/length:dy/length);
       });
 
 

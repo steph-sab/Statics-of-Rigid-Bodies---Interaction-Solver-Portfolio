@@ -35,8 +35,8 @@ button{margin-top:15px;border:0;border-radius:7px;background:var(--navy);color:w
 <h2>Problem statement</h2>
 <p class="intro">Determine the forces in members CE, DE, and DF of the symmetric Pratt roof truss shown. Enter the given values below; calculations update when you press Solve.</p>
 <div class="svgbox">
-<svg viewBox="0 0 660 285" role="img" aria-label="Symmetric Pratt roof truss with six 3 metre bottom panels, 6.75 metre rise, 3 kilonewton roof loads and 1.5 kilonewton end loads">
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#b33"/></marker></defs>
+<svg viewBox="0 0 660 305" role="img" aria-label="Symmetric Pratt roof truss with six 3 metre bottom panels, 6.75 metre rise, 3 kilonewton roof loads and 1.5 kilonewton end loads">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#D6A84B" stroke="#D6A84B"/></marker></defs>
 <g stroke="#142B45" stroke-width="3" fill="none" stroke-linecap="round">
 <path d="M65 220 L515 220"/>
 <path d="M65 220 L290 45 L515 220"/>
@@ -48,13 +48,34 @@ button{margin-top:15px;border:0;border-radius:7px;background:var(--navy);color:w
 <text x="56" y="239">A</text><text x="132" y="239">C</text><text x="207" y="239">E</text><text x="283" y="239">G</text><text x="358" y="239">I</text><text x="433" y="239">K</text><text x="512" y="239">L</text>
 <text x="132" y="153">B</text><text x="207" y="96">D</text><text x="283" y="36">F</text><text x="358" y="96">H</text><text x="433" y="153">J</text>
 </g>
-<g stroke="#b33" stroke-width="2" fill="none" marker-end="url(#arr)">
+<g stroke="#D6A84B" stroke-width="2.5" fill="none" marker-end="url(#arr)">
 <path d="M65 170 V205"/><path d="M140 115 V150"/><path d="M215 58 V92"/><path d="M290 5 V32"/><path d="M365 58 V92"/><path d="M440 115 V150"/><path d="M515 170 V205"/>
 </g>
-<g fill="#a33" font-size="12" font-weight="bold"><text x="44" y="164">1.5</text><text x="120" y="108">3</text><text x="195" y="52">3</text><text x="280" y="15">3</text><text x="350" y="52">3</text><text x="425" y="108">3</text><text x="493" y="164">1.5</text><text x="526" y="168">kN</text></g>
-<g stroke="#142B45" stroke-width="1.5" fill="none"><path d="M65 220 l-9 12 h18 z" fill="#dce5ed"/><path d="M515 220 l-10 12 h20 z" fill="#dce5ed"/></g>
-<g stroke="#8b969f" stroke-width="1" fill="none"><path d="M65 253 H515"/><path d="M65 248 v10 M140 248 v10 M215 248 v10 M290 248 v10 M365 248 v10 M440 248 v10 M515 248 v10"/></g>
-<g fill="#647181" font-size="11"><text x="96" y="269">3 m</text><text x="171" y="269">3 m</text><text x="246" y="269">3 m</text><text x="321" y="269">3 m</text><text x="396" y="269">3 m</text><text x="471" y="269">3 m</text></g>
+<g fill="#98701f" font-size="12" font-weight="bold"><text x="44" y="164">1.5</text><text x="120" y="108">3</text><text x="195" y="52">3</text><text x="280" y="15">3</text><text x="350" y="52">3</text><text x="425" y="108">3</text><text x="493" y="164">1.5</text><text x="526" y="168">kN</text></g>
+<!-- Left pin support at A -->
+<g stroke="#142B45" stroke-width="1.5" fill="none" stroke-linejoin="round">
+  <path d="M65 220 L53 237 H77 Z" fill="#dce5ed"/>
+  <path d="M46 237 H84"/>
+  <path d="M49 237 l-5 7 M57 237 l-5 7 M65 237 l-5 7 M73 237 l-5 7 M81 237 l-5 7"/>
+</g>
+<!-- Right roller support at L -->
+<g stroke="#142B45" stroke-width="1.5" fill="none" stroke-linejoin="round">
+  <path d="M515 220 L503 235 H527 Z" fill="#dce5ed"/>
+  <circle cx="508" cy="240" r="3" fill="#fff"/>
+  <circle cx="515" cy="240" r="3" fill="#fff"/>
+  <circle cx="522" cy="240" r="3" fill="#fff"/>
+  <path d="M496 244 H534"/>
+  <path d="M499 244 l-5 7 M507 244 l-5 7 M515 244 l-5 7 M523 244 l-5 7 M531 244 l-5 7"/>
+</g>
+<!-- Panel dimension line -->
+<g stroke="#8b969f" stroke-width="1" fill="none">
+  <path d="M65 270 H515"/>
+  <path d="M65 265 v10 M140 265 v10 M215 265 v10 M290 265 v10 M365 265 v10 M440 265 v10 M515 265 v10"/>
+</g>
+<g fill="#647181" font-size="11">
+  <text x="96" y="286">3 m</text><text x="171" y="286">3 m</text><text x="246" y="286">3 m</text>
+  <text x="321" y="286">3 m</text><text x="396" y="286">3 m</text><text x="471" y="286">3 m</text>
+</g>
 <g stroke="#8b969f" stroke-width="1" fill="none"><path d="M555 45 V220 M550 45 H560 M550 220 H560"/></g><text x="565" y="137" fill="#647181" font-size="12">6.75 m</text>
 </svg>
 </div>

@@ -1,85 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Statics of Rigid Bodies interactive solver portfolio">
+  <meta name="description" content="Statics of Rigid Bodies interactive solver portfolio for Section 2110 Civil Engineering.">
+  <meta name="theme-color" content="#142B45">
   <title>Statics of Rigid Bodies — Interactive Solver Portfolio</title>
-  <style>
-    
-:root {
-  --navy: #142B45;
-  --gold: #D6A84B;
-  --gold-dark: #A87920;
-  --cream: #F7F5EF;
-  --ink: #202B36;
-  --muted: #647181;
-  --line: #DCE1E6;
-  --surface: #FFFFFF;
-  --page: #F4F6F8;
-}
 
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--page); line-height:1.55; }
-    header { background:var(--navy); color:#fff; padding:36px 20px; border-bottom:5px solid var(--gold); }
-    .wrap { width:min(1050px,calc(100% - 36px)); margin:auto; }
-    .eyebrow { margin:0 0 8px; color:var(--gold); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:0; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.15; }
-    header p { max-width:700px; margin:13px 0 0; color:#E6EBF0; }
-    main { padding:30px 0 50px; }
-    h2 { margin:0; color:var(--navy); font-size:1.35rem; }
-    .sub { margin:5px 0 18px; color:var(--muted); }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .card { display:flex; flex-direction:column; min-height:215px; padding:20px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:14px; box-shadow:0 5px 18px #142B4510; }
-    .tag { align-self:flex-start; padding:4px 9px; border-radius:6px; background:#F5EBD2; color:var(--gold-dark); font-size:.78rem; font-weight:700; }
-    .card h3 { margin:14px 0 5px; color:var(--navy); font-size:1.12rem; }
-    .card p { margin:0 0 16px; color:var(--muted); font-size:.91rem; }
-    .link { display:inline-block; margin-top:auto; padding:9px 12px; border-radius:7px; background:var(--navy); border:1px solid var(--gold); color:white; text-decoration:none; font-weight:700; text-align:center; }
-    .link:hover { background:#203F60; }
-    .note { margin-top:24px; padding:18px 20px; border:1px solid #E8D7AF; border-left:4px solid var(--gold); border-radius:10px; background:#FBF8F0; }
-    .note h2 { font-size:1.05rem; } .note p { margin:7px 0 0; color:#4D4B43; font-size:.92rem; }
-    footer { padding:18px 20px; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:.82rem; }
-    @media(max-width:760px) { .grid { grid-template-columns:1fr; } .card { min-height:180px; } }
+  <style>
+    :root {
+      --navy: #142B45;
+      --navy-light: #203F60;
+      --gold: #D6A84B;
+      --gold-dark: #98701F;
+      --cream: #F7F5EF;
+      --ink: #202B36;
+      --muted: #647181;
+      --line: #DCE1E6;
+      --surface: #FFFFFF;
+      --page: #F4F6F8;
+      --shadow: 0 5px 18px rgba(20, 43, 69, 0.07);
+      --shadow-hover: 0 12px 28px rgba(20, 43, 69, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.6;
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 42px 20px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .wrap {
+      width: min(1050px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+
+    header p:not(.eyebrow) {
+      max-width: 700px;
+      margin: 14px 0 0;
+      color: #E6EBF0;
+    }
+
+    main {
+      padding: 34px 0 52px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .sub {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 235px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: #D7C18F;
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #F5EBD2;
+      color: var(--gold-dark);
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card h3 {
+      margin: 16px 0 7px;
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 14px;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      font-size: 0.91rem;
+      font-weight: 700;
+      text-align: center;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .link:hover {
+      background: var(--navy-light);
+      border-color: #E9C779;
+    }
+
+    .link:active {
+      transform: scale(0.98);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .link:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .note {
+      margin-top: 28px;
+      padding: 21px 22px;
+      border: 1px solid #E8D7AF;
+      border-left: 5px solid var(--gold);
+      border-radius: 11px;
+      background: #FBF8F0;
+    }
+
+    .note h2 {
+      font-size: 1.08rem;
+    }
+
+    .note p {
+      margin: 8px 0 0;
+      color: #4D4B43;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      padding: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #FFFFFF;
+      text-align: center;
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 32px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .card {
+        min-height: 190px;
+      }
+
+      main {
+        padding-top: 28px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .wrap {
+        width: calc(100% - 28px);
+      }
+
+      .card {
+        padding: 19px;
+      }
+
+      .note {
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Section 2110 · Civil Engineering · Statics</p>
-    <h1>Statics of Rigid Bodies</h1>
-    <p>Interactive Solver Portfolio — step-by-step engineering calculations for selected problems.</p>
-  </div>
-</header>
-<main class="wrap">
-  <section aria-labelledby="problems">
-    <h2 id="problems">Problem Solver Collection</h2>
-    <p class="sub">Assigned topic: Analysis of Structures — Method of Sections</p>
-    <div class="grid">
-      <article class="card">
-        <span class="tag">PROBLEM P1</span>
-        <h3>Method of Sections</h3>
-        <p>Interactive solver for the first selected truss problem.</p>
-        <a class="link" href="2110-method-of-sections-p1-steph-sab.html">Open Problem P1</a>
-      </article>
-      <article class="card">
-        <span class="tag">PROBLEM P2</span>
-        <h3>Method of Sections</h3>
-        <p>Interactive solver for the second selected truss problem.</p>
-        <a class="link" href="2110-method-of-sections-p2-steph-sab.html">Open Problem P2</a>
-      </article>
-      <article class="card">
-        <span class="tag">PROBLEM P3</span>
-        <h3>Method of Sections</h3>
-        <p>Interactive solver for the third selected truss problem.</p>
-        <a class="link" href="2110-method-of-sections-p3-steph-sab.html">Open Problem P3</a>
-      </article>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Section 2110 · Civil Engineering · Statics</p>
+      <h1>Statics of Rigid Bodies</h1>
+      <p>
+        Interactive Solver Portfolio — step-by-step engineering
+        calculations for selected problems.
+      </p>
     </div>
-  </section>
-  <section class="note">
-    <h2>Project information</h2>
-    <p>These pages are the portfolio structure. The actual truss diagrams, problem-specific inputs, equilibrium calculations, intermediate steps, validation, and verified answers will be added after the reference problems are selected.</p>
-  </section>
-</main>
-<footer>Statics of Rigid Bodies · Interactive Solver Portfolio · Section 2110</footer>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="problems">
+
+      <div class="section-heading">
+        <h2 id="problems">Problem Solver Collection</h2>
+        <p class="sub">
+          Assigned topic: Analysis of Structures — Method of Sections
+        </p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <span class="tag">PROBLEM P1</span>
+          <h3>Method of Sections</h3>
+          <p>
+            Interactive solver for the first selected truss problem.
+            Explore the diagram and review the calculation steps.
+          </p>
+          <a
+            class="link"
+            href="2110-method-of-sections-p1-steph-sab.html"
+            aria-label="Open Problem P1 solver"
+          >
+            Open Problem P1
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="tag">PROBLEM P2</span>
+          <h3>Method of Sections</h3>
+          <p>
+            Interactive solver for the second selected truss problem.
+            Explore the diagram and review the calculation steps.
+          </p>
+          <a
+            class="link"
+            href="2110-method-of-sections-p2-steph-sab.html"
+            aria-label="Open Problem P2 solver"
+          >
+            Open Problem P2
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <span class="tag">PROBLEM P3</span>
+          <h3>Method of Sections</h3>
+          <p>
+            Interactive solver for the third selected truss problem.
+            Explore the diagram and review the calculation steps.
+          </p>
+          <a
+            class="link"
+            href="2110-method-of-sections-p3-steph-sab.html"
+            aria-label="Open Problem P3 solver"
+          >
+            Open Problem P3
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="note" aria-labelledby="project-info">
+      <h2 id="project-info">Project Information</h2>
+      <p>
+        This portfolio contains three selected problems under
+        Analysis of Structures using the Method of Sections.
+        Each problem has its own solver page with its corresponding
+        truss diagram, inputs, calculations, and results.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Statics of Rigid Bodies · Interactive Solver Portfolio · Section 2110
+  </footer>
+
 </body>
 </html>

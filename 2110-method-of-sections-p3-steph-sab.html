@@ -4,158 +4,973 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Problem P3 — Method of Sections | Statics of Rigid Bodies</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
 <style>
-:root{--navy:#142B45;--gold:#D6A84B;--gold-dark:#98701f;--ink:#202B36;--muted:#647181;--line:#DCE1E6;--surface:#fff;--page:#F4F6F8;--soft:#FBF8F0;--green:#18794e;--red:#a13a32}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
-header{background:var(--navy);color:#fff;padding:25px 20px;border-bottom:5px solid var(--gold)}
-.wrap{width:min(1080px,calc(100% - 32px));margin:auto}h1{margin:0;font-size:clamp(1.5rem,3vw,2rem)}header p{margin:6px 0 0;color:#e6ebf0}
-main{padding:24px 0 45px}.back{color:var(--navy);font-weight:bold;text-decoration:none}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
-.panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:19px;box-shadow:0 4px 15px #142b4509}
-h2{font-size:1.15rem;color:var(--navy);margin:0 0 12px}.intro{color:var(--muted);margin:0 0 15px}
-label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}input{width:100%;padding:10px;border:1px solid #cbd4dd;border-radius:7px;font:inherit;color:var(--ink)}
-input:focus{outline:2px solid #d6a84b80;border-color:var(--gold)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{margin-top:15px;border:0;border-radius:7px;background:var(--navy);color:white;padding:11px 16px;font-weight:bold;cursor:pointer}button:hover{background:#203f60}
-.svgbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:hidden}svg{width:100%;height:auto;display:block}
-.result{padding:12px;border-radius:8px;background:var(--soft);border-left:4px solid var(--gold);margin:10px 0}
-.result strong{color:var(--navy)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:.78rem;font-weight:bold;margin-left:5px}
-.tension{background:#e5f4eb;color:var(--green)}.compression{background:#f9e9e7;color:var(--red)}
-.steps{padding-left:20px;margin:8px 0}.steps li{margin:8px 0}.equation{font-family:Georgia,serif;background:#f5f7f9;padding:8px 10px;border-radius:6px;overflow-wrap:anywhere}
-.warning{color:#9b2c25;background:#fff1ef;border-left:4px solid #c95d52;padding:10px;border-radius:6px;margin-top:12px}
-.small{font-size:.82rem;color:var(--muted)}.full{grid-column:1/-1}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.full{grid-column:auto}.fields{grid-template-columns:1fr 1fr}}
+:root {
+  --navy:#142B45;
+  --gold:#D6A84B;
+  --gold-dark:#98701f;
+  --ink:#202B36;
+  --muted:#647181;
+  --line:#DCE1E6;
+  --surface:#fff;
+  --page:#F4F6F8;
+  --soft:#FBF8F0;
+  --green:#18794e;
+  --red:#a13a32;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font:15px/1.55 Arial,Helvetica,sans-serif;
+}
+
+header {
+  background:var(--navy);
+  color:#fff;
+  padding:25px 20px;
+  border-bottom:5px solid var(--gold);
+}
+
+.wrap {
+  width:min(1080px,calc(100% - 32px));
+  margin:auto;
+}
+
+h1 {
+  margin:0;
+  font-size:clamp(1.5rem,3vw,2rem);
+}
+
+header p {
+  margin:6px 0 0;
+  color:#e6ebf0;
+}
+
+main {padding:24px 0 45px}
+
+.back {
+  color:var(--navy);
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:16px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  border-radius:12px;
+  padding:19px;
+  box-shadow:0 4px 15px #142b4509;
+}
+
+h2 {
+  font-size:1.15rem;
+  color:var(--navy);
+  margin:0 0 12px;
+}
+
+.intro {
+  color:var(--muted);
+  margin:0 0 15px;
+}
+
+label {
+  display:block;
+  font-weight:700;
+  font-size:.9rem;
+  margin:10px 0 4px;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  border:1px solid #cbd4dd;
+  border-radius:7px;
+  font:inherit;
+  color:var(--ink);
+}
+
+input:focus {
+  outline:2px solid #d6a84b80;
+  border-color:var(--gold);
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+button {
+  margin-top:15px;
+  border:1px solid var(--gold);
+  border-radius:7px;
+  background:var(--navy);
+  color:white;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover {background:#203f60}
+
+.svgbox {
+  position:relative;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.diagram-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  background:#f8f9fb;
+}
+
+.diagram-controls button {
+  margin:0;
+  padding:7px 10px;
+  font-size:.82rem;
+}
+
+.diagram-controls button.active {
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--navy);
+}
+
+svg {
+  width:100%;
+  height:auto;
+  display:block;
+  touch-action:none;
+  cursor:grab;
+}
+
+svg:active {cursor:grabbing}
+
+svg text {
+  user-select:none;
+  pointer-events:none;
+}
+
+.member {
+  cursor:help;
+  transition:stroke .15s,stroke-width .15s;
+}
+
+.member:hover {
+  stroke:var(--gold);
+  stroke-width:5;
+}
+
+.joint {
+  cursor:help;
+}
+
+.joint-label {
+  paint-order:stroke;
+  stroke:white;
+  stroke-width:5px;
+  stroke-linejoin:round;
+}
+
+.hidden-layer {display:none}
+
+.diagram-tooltip {
+  display:none;
+  position:absolute;
+  z-index:5;
+  pointer-events:none;
+  background:var(--navy);
+  color:white;
+  padding:7px 10px;
+  border-radius:6px;
+  font-size:.82rem;
+  max-width:210px;
+  box-shadow:0 3px 10px #0002;
+}
+
+.result {
+  padding:12px;
+  border-radius:8px;
+  background:var(--soft);
+  border-left:4px solid var(--gold);
+  margin:10px 0;
+}
+
+.result strong {color:var(--navy)}
+
+.pill {
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:.78rem;
+  font-weight:bold;
+  margin-left:5px;
+}
+
+.tension {
+  background:#e5f4eb;
+  color:var(--green);
+}
+
+.compression {
+  background:#f9e9e7;
+  color:var(--red);
+}
+
+.steps {
+  padding-left:20px;
+  margin:8px 0;
+}
+
+.steps li {margin:10px 0}
+
+.equation {
+  display:block;
+  font-family:Georgia,serif;
+  background:#f5f7f9;
+  padding:10px;
+  border-radius:6px;
+  overflow-wrap:anywhere;
+  margin:6px 0;
+}
+
+.warning {
+  color:#9b2c25;
+  background:#fff1ef;
+  border-left:4px solid #c95d52;
+  padding:10px;
+  border-radius:6px;
+  margin-top:12px;
+}
+
+.small {
+  font-size:.82rem;
+  color:var(--muted);
+}
+
+.full {grid-column:1/-1}
+
+@media(max-width:760px) {
+  .layout {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .fields {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:420px) {
+  .fields {grid-template-columns:1fr}
+  .diagram-controls button {font-size:.76rem}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap"><h1>Problem P3 — Method of Sections</h1><p>Textbook Problem 6.55 · Pratt Roof Truss · Section 2110</p></div></header>
+
+<header>
+  <div class="wrap">
+    <h1>Problem P3 — Method of Sections</h1>
+    <p>Textbook Problem 6.55 · Pratt Roof Truss · Section 2110</p>
+  </div>
+</header>
+
 <main class="wrap">
+
 <a class="back" href="index.html">← Back to Solver Portfolio</a>
+
 <div class="layout">
+
 <section class="panel">
-<h2>Problem statement</h2>
-<p class="intro">Determine the forces in members CE, DE, and DF of the symmetric Pratt roof truss shown. Enter the given values below; calculations update when you press Solve.</p>
-<div class="svgbox">
-<svg viewBox="0 0 660 305" role="img" aria-label="Symmetric Pratt roof truss with six 3 metre bottom panels, 6.75 metre rise, 3 kilonewton roof loads and 1.5 kilonewton end loads">
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#D6A84B" stroke="#D6A84B"/></marker></defs>
-<g stroke="#142B45" stroke-width="3" fill="none" stroke-linecap="round">
-<path d="M65 220 L515 220"/>
-<path d="M65 220 L290 45 L515 220"/>
-<path d="M140 162 L140 220 M215 104 L215 220 M290 45 L290 220 M365 104 L365 220 M440 162 L440 220"/>
-<path d="M65 220 L140 162 L215 220 L215 104 L290 220 L290 45 L365 220 L365 104 L440 220 L440 162 L515 220" opacity=".0"/>
-<path d="M140 162 L215 220 M215 104 L290 220 M290 45 L365 220 M365 104 L440 220"/>
-</g>
-<g fill="#142B45" font-size="13" font-weight="bold">
-<text x="56" y="239">A</text><text x="132" y="239">C</text><text x="207" y="239">E</text><text x="283" y="239">G</text><text x="358" y="239">I</text><text x="433" y="239">K</text><text x="512" y="239">L</text>
-<text x="132" y="153">B</text><text x="207" y="96">D</text><text x="283" y="36">F</text><text x="358" y="96">H</text><text x="433" y="153">J</text>
-</g>
-<g stroke="#D6A84B" stroke-width="2.5" fill="none" marker-end="url(#arr)">
-<path d="M65 170 V205"/><path d="M140 115 V150"/><path d="M215 58 V92"/><path d="M290 5 V32"/><path d="M365 58 V92"/><path d="M440 115 V150"/><path d="M515 170 V205"/>
-</g>
-<g fill="#98701f" font-size="12" font-weight="bold"><text x="44" y="164">1.5</text><text x="120" y="108">3</text><text x="195" y="52">3</text><text x="280" y="15">3</text><text x="350" y="52">3</text><text x="425" y="108">3</text><text x="493" y="164">1.5</text><text x="526" y="168">kN</text></g>
-<!-- Left pin support at A -->
-<g stroke="#142B45" stroke-width="1.5" fill="none" stroke-linejoin="round">
-  <path d="M65 220 L53 237 H77 Z" fill="#dce5ed"/>
-  <path d="M46 237 H84"/>
-  <path d="M49 237 l-5 7 M57 237 l-5 7 M65 237 l-5 7 M73 237 l-5 7 M81 237 l-5 7"/>
-</g>
-<!-- Right roller support at L -->
-<g stroke="#142B45" stroke-width="1.5" fill="none" stroke-linejoin="round">
-  <path d="M515 220 L503 235 H527 Z" fill="#dce5ed"/>
-  <circle cx="508" cy="240" r="3" fill="#fff"/>
-  <circle cx="515" cy="240" r="3" fill="#fff"/>
-  <circle cx="522" cy="240" r="3" fill="#fff"/>
-  <path d="M496 244 H534"/>
-  <path d="M499 244 l-5 7 M507 244 l-5 7 M515 244 l-5 7 M523 244 l-5 7 M531 244 l-5 7"/>
-</g>
-<!-- Panel dimension line -->
-<g stroke="#8b969f" stroke-width="1" fill="none">
-  <path d="M65 270 H515"/>
-  <path d="M65 265 v10 M140 265 v10 M215 265 v10 M290 265 v10 M365 265 v10 M440 265 v10 M515 265 v10"/>
-</g>
-<g fill="#647181" font-size="11">
-  <text x="96" y="286">3 m</text><text x="171" y="286">3 m</text><text x="246" y="286">3 m</text>
-  <text x="321" y="286">3 m</text><text x="396" y="286">3 m</text><text x="471" y="286">3 m</text>
-</g>
-<g stroke="#8b969f" stroke-width="1" fill="none"><path d="M555 45 V220 M550 45 H560 M550 220 H560"/></g><text x="565" y="137" fill="#647181" font-size="12">6.75 m</text>
-</svg>
-</div>
-<p class="small">Schematic illustration based on the supplied figure. Entered dimensions and loads are used in the calculations.</p>
+  <h2>Problem statement</h2>
+
+  <p class="intro">
+    Determine the forces in members CE, DE, and DF of the symmetric
+    Pratt roof truss shown. Enter the given values below; calculations
+    update when you press Solve.
+  </p>
+
+  <div class="svgbox">
+
+    <div class="diagram-controls">
+      <button type="button" id="zoomIn">Zoom +</button>
+      <button type="button" id="zoomOut">Zoom −</button>
+      <button type="button" id="resetZoom">Reset view</button>
+
+      <button type="button" class="active" data-layer="members">Members</button>
+      <button type="button" class="active" data-layer="joints">Joints</button>
+      <button type="button" class="active" data-layer="loads">Loads</button>
+      <button type="button" class="active" data-layer="supports">Supports</button>
+      <button type="button" class="active" data-layer="dimensions">Dimensions</button>
+    </div>
+
+    <svg id="trussDiagram"
+      viewBox="0 0 660 305"
+      role="img"
+      aria-label="Interactive symmetric Pratt roof truss">
+
+      <defs>
+        <marker id="arr"
+          markerWidth="7"
+          markerHeight="7"
+          refX="3"
+          refY="3"
+          orient="auto">
+          <path d="M0 0 L6 3 L0 6"
+            fill="#D6A84B"
+            stroke="#D6A84B"/>
+        </marker>
+      </defs>
+
+      <g id="diagramViewport">
+
+        <!-- TRUSS MEMBERS -->
+        <g class="members-layer"
+          stroke="#142B45"
+          stroke-width="3"
+          fill="none"
+          stroke-linecap="round">
+
+          <!-- Bottom chord -->
+          <line class="member" data-tip="Member AC"
+            x1="65" y1="220" x2="140" y2="220"/>
+          <line class="member" data-tip="Member CE"
+            x1="140" y1="220" x2="215" y2="220"/>
+          <line class="member" data-tip="Member EG"
+            x1="215" y1="220" x2="290" y2="220"/>
+          <line class="member" data-tip="Member GI"
+            x1="290" y1="220" x2="365" y2="220"/>
+          <line class="member" data-tip="Member IK"
+            x1="365" y1="220" x2="440" y2="220"/>
+          <line class="member" data-tip="Member KL"
+            x1="440" y1="220" x2="515" y2="220"/>
+
+          <!-- Top chord -->
+          <line class="member" data-tip="Member AB"
+            x1="65" y1="220" x2="140" y2="162"/>
+          <line class="member" data-tip="Member BD"
+            x1="140" y1="162" x2="215" y2="104"/>
+          <line class="member" data-tip="Member DF"
+            x1="215" y1="104" x2="290" y2="45"/>
+          <line class="member" data-tip="Member FH"
+            x1="290" y1="45" x2="365" y2="104"/>
+          <line class="member" data-tip="Member HJ"
+            x1="365" y1="104" x2="440" y2="162"/>
+          <line class="member" data-tip="Member JL"
+            x1="440" y1="162" x2="515" y2="220"/>
+
+          <!-- Vertical members -->
+          <line class="member" data-tip="Member BC"
+            x1="140" y1="162" x2="140" y2="220"/>
+          <line class="member" data-tip="Member DE"
+            x1="215" y1="104" x2="215" y2="220"/>
+          <line class="member" data-tip="Member FG"
+            x1="290" y1="45" x2="290" y2="220"/>
+          <line class="member" data-tip="Member HI"
+            x1="365" y1="104" x2="365" y2="220"/>
+          <line class="member" data-tip="Member JK"
+            x1="440" y1="162" x2="440" y2="220"/>
+
+          <!-- Diagonal members -->
+          <line class="member" data-tip="Member BE"
+            x1="140" y1="162" x2="215" y2="220"/>
+          <line class="member" data-tip="Member DG"
+            x1="215" y1="104" x2="290" y2="220"/>
+          <line class="member" data-tip="Member FI"
+            x1="290" y1="45" x2="365" y2="220"/>
+          <line class="member" data-tip="Member HK"
+            x1="365" y1="104" x2="440" y2="220"/>
+
+        </g>
+
+        <!-- SUPPORTS -->
+        <g class="supports-layer"
+          stroke="#142B45"
+          stroke-width="1.5"
+          fill="none"
+          stroke-linejoin="round">
+
+          <!-- Left pin support -->
+          <path data-tip="Pin support at A"
+            d="M65 220 L53 237 H77 Z"
+            fill="#dce5ed"/>
+          <path d="M46 237 H84"/>
+          <path d="M49 237 l-5 7 M57 237 l-5 7 M65 237 l-5 7 M73 237 l-5 7 M81 237 l-5 7"/>
+
+          <!-- Right roller support -->
+          <path data-tip="Roller support at L"
+            d="M515 220 L503 235 H527 Z"
+            fill="#dce5ed"/>
+          <circle cx="508" cy="240" r="3" fill="#fff"/>
+          <circle cx="515" cy="240" r="3" fill="#fff"/>
+          <circle cx="522" cy="240" r="3" fill="#fff"/>
+          <path d="M496 244 H534"/>
+          <path d="M499 244 l-5 7 M507 244 l-5 7 M515 244 l-5 7 M523 244 l-5 7 M531 244 l-5 7"/>
+        </g>
+
+        <!-- LOADS -->
+        <g class="loads-layer"
+          stroke="#D6A84B"
+          stroke-width="2.5"
+          fill="none"
+          marker-end="url(#arr)">
+
+          <path data-tip="1.5 kN downward load at A" d="M65 170 V205"/>
+          <path data-tip="3 kN downward load at B" d="M140 115 V150"/>
+          <path data-tip="3 kN downward load at D" d="M215 58 V92"/>
+          <path data-tip="3 kN downward load at F" d="M290 5 V32"/>
+          <path data-tip="3 kN downward load at H" d="M365 58 V92"/>
+          <path data-tip="3 kN downward load at J" d="M440 115 V150"/>
+          <path data-tip="1.5 kN downward load at L" d="M515 170 V205"/>
+        </g>
+
+        <!-- LOAD LABELS -->
+        <g class="loads-layer"
+          fill="#98701f"
+          font-size="12"
+          font-weight="bold">
+          <text x="44" y="164">1.5</text>
+          <text x="120" y="108">3</text>
+          <text x="195" y="52">3</text>
+          <text x="280" y="15">3</text>
+          <text x="350" y="52">3</text>
+          <text x="425" y="108">3</text>
+          <text x="493" y="164">1.5</text>
+          <text x="526" y="168">kN</text>
+        </g>
+
+        <!-- JOINTS -->
+        <g class="joints-layer" fill="#142B45">
+
+          <circle class="joint" data-tip="Joint A" cx="65" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint B" cx="140" cy="162" r="4"/>
+          <circle class="joint" data-tip="Joint C" cx="140" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint D" cx="215" cy="104" r="4"/>
+          <circle class="joint" data-tip="Joint E" cx="215" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint F" cx="290" cy="45" r="4"/>
+          <circle class="joint" data-tip="Joint G" cx="290" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint H" cx="365" cy="104" r="4"/>
+          <circle class="joint" data-tip="Joint I" cx="365" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint J" cx="440" cy="162" r="4"/>
+          <circle class="joint" data-tip="Joint K" cx="440" cy="220" r="4"/>
+          <circle class="joint" data-tip="Joint L" cx="515" cy="220" r="4"/>
+
+        </g>
+
+        <!-- JOINT LABELS -->
+        <g class="joints-layer joint-label"
+          fill="#142B45"
+          font-size="13"
+          font-weight="bold">
+
+          <!-- Bottom labels -->
+          <text x="56" y="218">A</text>
+          <text x="132" y="218">C</text>
+          <text x="207" y="218">E</text>
+          <text x="283" y="218">G</text>
+          <text x="358" y="218">I</text>
+          <text x="433" y="218">K</text>
+          <text x="512" y="218">L</text>
+
+          <!-- Top labels -->
+          <text x="128" y="151">B</text>
+          <text x="204" y="94">D</text>
+          <text x="283" y="34">F</text>
+          <text x="358" y="94">H</text>
+          <text x="433" y="151">J</text>
+
+        </g>
+
+        <!-- DIMENSIONS -->
+        <g class="dimensions-layer"
+          stroke="#8b969f"
+          stroke-width="1"
+          fill="none">
+
+          <path d="M65 270 H515"/>
+          <path d="M65 265 v10 M140 265 v10 M215 265 v10 M290 265 v10 M365 265 v10 M440 265 v10 M515 265 v10"/>
+
+          <path d="M555 45 V220"/>
+          <path d="M550 45 H560 M550 220 H560"/>
+        </g>
+
+        <g class="dimensions-layer"
+          fill="#647181"
+          font-size="11">
+
+          <text x="96" y="286">3 m</text>
+          <text x="171" y="286">3 m</text>
+          <text x="246" y="286">3 m</text>
+          <text x="321" y="286">3 m</text>
+          <text x="396" y="286">3 m</text>
+          <text x="471" y="286">3 m</text>
+          <text x="565" y="137" font-size="12">6.75 m</text>
+
+        </g>
+
+      </g>
+    </svg>
+
+    <div id="diagramTooltip" class="diagram-tooltip"></div>
+
+  </div>
+
+  <p class="small">
+    Hover over members, joints, loads, or supports for information.
+    Use the mouse wheel or zoom buttons to zoom. Drag the diagram background
+    to pan. Use the layer buttons to show or hide diagram elements.
+  </p>
+
+  <p class="small">
+    Schematic illustration based on the supplied figure. Entered dimensions
+    and loads are used in the calculations.
+  </p>
 </section>
+
 <section class="panel">
-<h2>Input parameters</h2>
-<div class="fields">
-<div><label for="panel">Panel length (m)</label><input id="panel" type="number" min="0.001" step="any" value="3"></div>
-<div><label for="rise">Truss rise (m)</label><input id="rise" type="number" min="0.001" step="any" value="6.75"></div>
-<div><label for="endLoad">Each end load (kN)</label><input id="endLoad" type="number" min="0" step="any" value="1.5"></div>
-<div><label for="roofLoad">Each top-joint load (kN)</label><input id="roofLoad" type="number" min="0" step="any" value="3"></div>
-</div>
-<button id="solve" type="button">Solve Problem P3</button>
-<div id="error" class="warning" hidden></div>
-<div id="outputs" aria-live="polite">
-<div class="result"><strong>Member CE:</strong> <span id="outCE">8.000 kN</span> <span id="typeCE" class="pill tension">TENSION</span></div>
-<div class="result"><strong>Member DE:</strong> <span id="outDE">4.500 kN</span> <span id="typeDE" class="pill compression">COMPRESSION</span></div>
-<div class="result"><strong>Member DF:</strong> <span id="outDF">10.000 kN</span> <span id="typeDF" class="pill compression">COMPRESSION</span></div>
-</div>
+  <h2>Input parameters</h2>
+
+  <div class="fields">
+
+    <div>
+      <label for="panel">Panel length (m)</label>
+      <input id="panel" type="number" min="0.001" step="any" value="3">
+    </div>
+
+    <div>
+      <label for="rise">Truss rise (m)</label>
+      <input id="rise" type="number" min="0.001" step="any" value="6.75">
+    </div>
+
+    <div>
+      <label for="endLoad">Each end load (kN)</label>
+      <input id="endLoad" type="number" min="0" step="any" value="1.5">
+    </div>
+
+    <div>
+      <label for="roofLoad">Each top-joint load (kN)</label>
+      <input id="roofLoad" type="number" min="0" step="any" value="3">
+    </div>
+
+  </div>
+
+  <button id="solve" type="button">Solve Problem P3</button>
+
+  <div id="error" class="warning" hidden></div>
+
+  <div id="outputs" aria-live="polite">
+
+    <div class="result">
+      <strong>Member CE:</strong>
+      <span id="outCE">8.000 kN</span>
+      <span id="typeCE" class="pill tension">TENSION</span>
+    </div>
+
+    <div class="result">
+      <strong>Member DE:</strong>
+      <span id="outDE">4.500 kN</span>
+      <span id="typeDE" class="pill compression">COMPRESSION</span>
+    </div>
+
+    <div class="result">
+      <strong>Member DF:</strong>
+      <span id="outDF">10.000 kN</span>
+      <span id="typeDF" class="pill compression">COMPRESSION</span>
+    </div>
+
+  </div>
 </section>
+
 <section class="panel full">
-<h2>Step-by-step solution</h2>
-<ol class="steps" id="steps">
-<li>By symmetry, each vertical support reaction is 9.000 kN.</li>
-<li>Take moments about joint D for the left section: ΣM<sub>D</sub> = 0, giving F<sub>CE</sub> = 8.000 kN (tension).</li>
-<li>For member DF, the geometry gives Δx = 3 m and Δy = 2.25 m. Thus cos θ = 0.8000 and sin θ = 0.6000.</li>
-<li>ΣF<sub>x</sub> = 0 gives F<sub>DF</sub> = 10.000 kN (compression).</li>
-<li>ΣF<sub>y</sub> = 0 gives F<sub>DE</sub> = 4.500 kN (compression).</li>
-</ol>
-<p class="small">Sign convention: positive reported member magnitude is accompanied by the identified tension/compression sense. The section is taken through CE, DE, and DF and the left portion is analyzed.</p>
+  <h2>Step-by-step solution</h2>
+
+  <ol class="steps" id="steps">
+    <li>By symmetry, each vertical support reaction is 9.000 kN.</li>
+    <li>Take moments about joint D for the left section:
+      $\sum M_D=0$, giving $F_{CE}=8.000$ kN (tension).</li>
+    <li>For member DF, the geometry gives $\Delta x=3$ m and
+      $\Delta y=2.25$ m. Thus $\cos\theta=0.8000$ and
+      $\sin\theta=0.6000$.</li>
+    <li>$\sum F_x=0$ gives $F_{DF}=10.000$ kN (compression).</li>
+    <li>$\sum F_y=0$ gives $F_{DE}=4.500$ kN (compression).</li>
+  </ol>
+
+  <p class="small">
+    Sign convention: positive reported member magnitude is accompanied by
+    the identified tension/compression sense. The section is taken through
+    CE, DE, and DF and the left portion is analyzed.
+  </p>
 </section>
+
 </div>
 </main>
+
 <script>
 (function(){
- const $ = id => document.getElementById(id);
- function fmt(x){return Number(x).toFixed(3);}
- function setType(id, kind){
-   const el=$(id); el.textContent=kind.toUpperCase(); el.className='pill '+(kind==='TENSION'?'tension':'compression');
- }
- function solve(){
-   const p=Number($('panel').value), h=Number($('rise').value),
-         e=Number($('endLoad').value), q=Number($('roofLoad').value);
-   const err=$('error'); err.hidden=true;
-   if(![p,h,e,q].every(Number.isFinite)||p<=0||h<=0||e<0||q<0){
-     err.textContent='Please enter valid values: panel length and rise must be greater than zero; loads cannot be negative.';
-     err.hidden=false; return;
-   }
-   const yD=2*h/3, dx=p, dy=h/3, memberLength=Math.hypot(dx,dy);
-   const reaction=e+2.5*q;
-   // Moment equilibrium about D for the left section:
-   // -2p*RA + 2p*e + p*q + yD*F_CE = 0.
-   const fCE=(2*p*reaction-2*p*e-p*q)/yD;
-   // Horizontal equilibrium: DF horizontal component balances CE.
-   const fDFmag=Math.abs(fCE)*memberLength/dx;
-   // For the left free body, DF is compression when fCE is positive.
-   const fDFvertical=-Math.abs(fCE)*dy/dx;
-   // Vertical equilibrium: RA - e - q(B) - q(D) + F_DE + DF_y = 0.
-   const fDEsigned=reaction-e-2*q-fDFvertical;
-   const fDEmag=Math.abs(fDEsigned);
-   const ceKind=fCE>=0?'TENSION':'COMPRESSION';
-   const dfKind=fCE>=0?'COMPRESSION':'TENSION';
-   const deKind=fDEsigned>=0?'COMPRESSION':'TENSION';
-   $('outCE').textContent=fmt(Math.abs(fCE))+' kN'; setType('typeCE',ceKind);
-   $('outDE').textContent=fmt(fDEmag)+' kN'; setType('typeDE',deKind);
-   $('outDF').textContent=fmt(fDFmag)+' kN'; setType('typeDF',dfKind);
-   const c=Math.abs(dx/memberLength), s=Math.abs(dy/memberLength);
-   $('steps').innerHTML=
-    `<li>By symmetry, the vertical support reaction at each end is R<sub>A</sub> = R<sub>L</sub> = ${fmt(reaction)} kN.</li>`+
-    `<li>Joint D is at y<sub>D</sub> = 2h/3 = ${fmt(yD)} m above the bottom chord.</li>`+
-    `<li>Take moments about D for the left section: <span class="equation">−(2p)R<sub>A</sub> + (2p)P<sub>end</sub> + pP<sub>roof</sub> + y<sub>D</sub>F<sub>CE</sub> = 0</span>. Therefore F<sub>CE</sub> = ${fmt(Math.abs(fCE))} kN (${ceKind.toLowerCase()}).</li>`+
-    `<li>For DF: Δx = p = ${fmt(dx)} m, Δy = h/3 = ${fmt(dy)} m, L<sub>DF</sub> = ${fmt(memberLength)} m; cos θ = ${fmt(c)}, sin θ = ${fmt(s)}.</li>`+
-    `<li>From ΣF<sub>x</sub> = 0, the horizontal component of DF balances CE. Thus F<sub>DF</sub> = |F<sub>CE</sub>|/cos θ = ${fmt(fDFmag)} kN (${dfKind.toLowerCase()}).</li>`+
-    `<li>From ΣF<sub>y</sub> = 0, R<sub>A</sub> − P<sub>end</sub> − 2P<sub>roof</sub> + F<sub>DE</sub> + F<sub>DF,y</sub> = 0. Thus F<sub>DE</sub> = ${fmt(fDEmag)} kN (${deKind.toLowerCase()}).</li>`;
- }
- $('solve').addEventListener('click',solve);
- ['panel','rise','endLoad','roofLoad'].forEach(id=>$(id).addEventListener('input',solve));
- solve();
+
+const $ = id => document.getElementById(id);
+
+/* ---------------- KATEX ---------------- */
+
+function renderMath(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{
+      delimiters:[
+        {left:"$$",right:"$$",display:true},
+        {left:"$",right:"$",display:false}
+      ],
+      throwOnError:false
+    });
+  }
+}
+
+/* ---------------- DIAGRAM INTERACTIVITY ---------------- */
+
+const svg=$("trussDiagram");
+const tooltip=$("diagramTooltip");
+
+let zoom=1;
+let panX=0;
+let panY=0;
+let dragging=false;
+let dragStart=null;
+
+const layerVisibility={
+  members:true,
+  joints:true,
+  loads:true,
+  supports:true,
+  dimensions:true
+};
+
+function updateView(){
+  const group=$("diagramViewport");
+
+  if(group){
+    group.setAttribute(
+      "transform",
+      `translate(${panX} ${panY}) translate(330 152.5) scale(${zoom}) translate(-330 -152.5)`
+    );
+  }
+}
+
+function setZoom(next){
+  zoom=Math.max(0.65,Math.min(3,next));
+  updateView();
+}
+
+$("zoomIn").addEventListener("click",()=>{
+  setZoom(zoom*1.2);
+});
+
+$("zoomOut").addEventListener("click",()=>{
+  setZoom(zoom/1.2);
+});
+
+$("resetZoom").addEventListener("click",()=>{
+  zoom=1;
+  panX=0;
+  panY=0;
+  updateView();
+});
+
+svg.addEventListener("wheel",e=>{
+  e.preventDefault();
+  setZoom(zoom*(e.deltaY<0?1.1:0.9));
+},{passive:false});
+
+svg.addEventListener("pointerdown",e=>{
+  if(e.target.closest("[data-tip]")) return;
+
+  dragging=true;
+
+  dragStart={
+    x:e.clientX,
+    y:e.clientY,
+    panX,
+    panY
+  };
+
+  svg.setPointerCapture(e.pointerId);
+});
+
+svg.addEventListener("pointermove",e=>{
+
+  if(dragging && dragStart){
+    const rect=svg.getBoundingClientRect();
+
+    const scaleX=660/rect.width;
+    const scaleY=305/rect.height;
+
+    panX=dragStart.panX+(e.clientX-dragStart.x)*scaleX;
+    panY=dragStart.panY+(e.clientY-dragStart.y)*scaleY;
+
+    updateView();
+  }
+
+  const target=e.target.closest("[data-tip]");
+
+  if(target){
+    tooltip.textContent=target.getAttribute("data-tip");
+    tooltip.style.display="block";
+
+    const wrap=svg.parentElement.getBoundingClientRect();
+
+    const left=e.clientX-wrap.left+12;
+    const top=e.clientY-wrap.top+12;
+
+    tooltip.style.left=
+      Math.max(6,Math.min(left,wrap.width-220))+"px";
+
+    tooltip.style.top=
+      Math.max(6,Math.min(top,wrap.height-45))+"px";
+
+  } else {
+    tooltip.style.display="none";
+  }
+});
+
+svg.addEventListener("pointerup",()=>{
+  dragging=false;
+  dragStart=null;
+});
+
+svg.addEventListener("pointercancel",()=>{
+  dragging=false;
+  dragStart=null;
+});
+
+svg.addEventListener("pointerleave",()=>{
+  tooltip.style.display="none";
+});
+
+/* Layer toggles */
+
+function applyLayerVisibility(){
+
+  Object.entries(layerVisibility).forEach(([name,visible])=>{
+
+    const layer=document.querySelector(
+      `#trussDiagram .${name}-layer`
+    );
+
+    if(layer){
+      layer.classList.toggle("hidden-layer",!visible);
+    }
+
+  });
+
+}
+
+document.querySelectorAll("[data-layer]").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    const name=button.dataset.layer;
+
+    layerVisibility[name]=!layerVisibility[name];
+
+    button.classList.toggle(
+      "active",
+      layerVisibility[name]
+    );
+
+    applyLayerVisibility();
+
+  });
+
+});
+
+/* ---------------- ORIGINAL CALCULATION LOGIC ---------------- */
+
+function fmt(x){
+  return Number(x).toFixed(3);
+}
+
+function setType(id,kind){
+
+  const el=$(id);
+
+  el.textContent=kind.toUpperCase();
+
+  el.className=
+    "pill "+
+    (kind==="TENSION"?"tension":"compression");
+
+}
+
+function solve(){
+
+  const p=Number($("panel").value);
+  const h=Number($("rise").value);
+  const e=Number($("endLoad").value);
+  const q=Number($("roofLoad").value);
+
+  const err=$("error");
+  err.hidden=true;
+
+  if(![p,h,e,q].every(Number.isFinite)||
+     p<=0||h<=0||e<0||q<0){
+
+    err.textContent=
+      "Please enter valid values: panel length and rise must be greater than zero; loads cannot be negative.";
+
+    err.hidden=false;
+    return;
+  }
+
+  const yD=2*h/3;
+  const dx=p;
+  const dy=h/3;
+  const memberLength=Math.hypot(dx,dy);
+
+  const reaction=e+2.5*q;
+
+  // Moment equilibrium about D for the left section:
+  // -2p*RA + 2p*e + p*q + yD*F_CE = 0.
+
+  const fCE=
+    (2*p*reaction-2*p*e-p*q)/yD;
+
+  // Horizontal equilibrium: DF horizontal component balances CE.
+
+  const fDFmag=
+    Math.abs(fCE)*memberLength/dx;
+
+  // For the left free body, DF is compression when fCE is positive.
+
+  const fDFvertical=
+    -Math.abs(fCE)*dy/dx;
+
+  // Vertical equilibrium:
+  // RA - e - q(B) - q(D) + F_DE + DF_y = 0.
+
+  const fDEsigned=
+    reaction-e-2*q-fDFvertical;
+
+  const fDEmag=Math.abs(fDEsigned);
+
+  const ceKind=
+    fCE>=0?"TENSION":"COMPRESSION";
+
+  const dfKind=
+    fCE>=0?"COMPRESSION":"TENSION";
+
+  const deKind=
+    fDEsigned>=0?"COMPRESSION":"TENSION";
+
+  $("outCE").textContent=
+    fmt(Math.abs(fCE))+" kN";
+
+  setType("typeCE",ceKind);
+
+  $("outDE").textContent=
+    fmt(fDEmag)+" kN";
+
+  setType("typeDE",deKind);
+
+  $("outDF").textContent=
+    fmt(fDFmag)+" kN";
+
+  setType("typeDF",dfKind);
+
+  const c=Math.abs(dx/memberLength);
+  const s=Math.abs(dy/memberLength);
+
+  $("steps").innerHTML=
+
+    `<li>
+      By symmetry, the vertical support reaction at each end is
+      $R_A=R_L=${fmt(reaction)}$ kN.
+    </li>`+
+
+    `<li>
+      Joint D is at
+      $y_D=\\frac{2h}{3}=${fmt(yD)}$ m
+      above the bottom chord.
+    </li>`+
+
+    `<li>
+      Take moments about D for the left section:
+      <span class="equation">
+        $-(2p)R_A+(2p)P_{end}+pP_{roof}+y_DF_{CE}=0$
+      </span>
+      Therefore,
+      $F_{CE}=${fmt(Math.abs(fCE))}$ kN
+      (${ceKind.toLowerCase()}).
+    </li>`+
+
+    `<li>
+      For DF:
+      $\\Delta x=p=${fmt(dx)}$ m,
+      $\\Delta y=\\frac{h}{3}=${fmt(dy)}$ m,
+      $L_{DF}=${fmt(memberLength)}$ m;
+      $\\cos\\theta=${fmt(c)}$,
+      $\\sin\\theta=${fmt(s)}$.
+    </li>`+
+
+    `<li>
+      From $\\sum F_x=0$, the horizontal component of DF balances CE.
+      Thus
+      $F_{DF}=\\frac{|F_{CE}|}{\\cos\\theta}
+      =${fmt(fDFmag)}$ kN
+      (${dfKind.toLowerCase()}).
+    </li>`+
+
+    `<li>
+      From $\\sum F_y=0$,
+      $R_A-P_{end}-2P_{roof}+F_{DE}+F_{DF,y}=0$.
+      Thus
+      $F_{DE}=${fmt(fDEmag)}$ kN
+      (${deKind.toLowerCase()}).
+    </li>`;
+
+  renderMath();
+}
+
+/* ---------------- INPUT EVENTS ---------------- */
+
+$("solve").addEventListener("click",solve);
+
+["panel","rise","endLoad","roofLoad"].forEach(id=>{
+
+  $(id).addEventListener("input",()=>{
+
+    if($(id).value==="") return;
+
+    solve();
+
+  });
+
+});
+
+/* Initial calculation */
+
+solve();
+renderMath();
+
 })();
 </script>
+
 </body>
 </html>

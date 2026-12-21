@@ -1,14 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive P1 truss solver for Statics of Rigid Bodies.">
-<title>Problem P1 — Textbook 6.44 — Method of Sections</title>
+<title>Problem 1 - Textbook 6.44 - Method of Sections</title>
 
+<!-- KaTeX mathematical notation -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
 
 <style>
 :root {
@@ -22,7 +25,6 @@
   --white:#fff;
   --cream:#FBF8F0;
 }
-
 * { box-sizing:border-box; }
 
 body {
@@ -61,7 +63,9 @@ a {
   text-decoration:none;
 }
 
-a:focus-visible,button:focus-visible,input:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
   outline:3px solid var(--gold);
   outline-offset:3px;
 }
@@ -197,7 +201,8 @@ h2 {
   margin:12px 0 0;
 }
 
-.legend button,.diagram-action {
+.legend button,
+.diagram-action {
   margin:0;
   padding:7px 11px;
   border:1px solid var(--line);
@@ -215,7 +220,8 @@ h2 {
   background:#f0f2f4;
 }
 
-.legend button:hover,.diagram-action:hover {
+.legend button:hover,
+.diagram-action:hover {
   border-color:var(--gold);
   background:var(--cream);
 }
@@ -289,6 +295,7 @@ button.primary:hover {
 }
 
 .steps {
+  white-space:pre-wrap;
   background:#f7f8fa;
   padding:14px;
   border-radius:8px;
@@ -350,8 +357,8 @@ td,th {
 <body>
 
 <header>
-  <h1>Problem P1 — Textbook 6.44 — Method of Sections</h1>
-  <p>Statics of Rigid Bodies · Section 2110 · Method of Sections</p>
+  <h1>Problem 1 - Textbook 6.44 - Method of Sections</h1>
+  <p>Statics of Rigid Bodies · BSCE 2110 · Sabino</p>
 </header>
 
 <main>
@@ -359,241 +366,345 @@ td,th {
 <p><a href="index.html">← Back to Solver Portfolio</a></p>
 
 <section class="panel">
-<h2>Problem description</h2>
+  <h2>Problem Description</h2>
 
-<p>
-Determine the axial forces in members $DG$ and $EG$ of the truss.
-The three horizontal loads act to the right at joints $A$, $B$, and $D$.
-</p>
+  <p>
+    Determine the axial forces in members $DG$ and $EG$ of the truss.
+    The three horizontal loads act to the right at joints $A$, $B$, and $D$.
+  </p>
 
-<div class="diagram-wrap" id="diagramWrap">
+  <div class="diagram-wrap" id="diagramWrap">
 
-<svg class="diagram" id="trussDiagram"
-viewBox="0 0 620 360"
-role="img"
-aria-label="Interactive P1 truss diagram. Use the mouse wheel to zoom and drag to pan.">
+    <svg class="diagram" id="trussDiagram"
+      viewBox="0 0 620 360"
+      role="img"
+      aria-label="Interactive P1 truss diagram. Use the mouse wheel to zoom and drag to pan.">
 
-<defs>
-<marker id="loadArrow" markerWidth="8" markerHeight="8"
-refX="6" refY="3" orient="auto">
-<path d="M0,0 L6,3 L0,6"
-fill="none" stroke="#D6A84B" stroke-width="1.5"/>
-</marker>
-</defs>
+      <defs>
+        <marker id="loadArrow"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="3"
+          orient="auto">
+          <path d="M0,0 L6,3 L0,6"
+            fill="none"
+            stroke="#D6A84B"
+            stroke-width="1.5"/>
+        </marker>
+      </defs>
 
-<g id="diagramContent">
+      <g id="diagramContent">
 
-<!-- TRUSS MEMBERS -->
-<g data-layer="members">
+        <!-- Truss members -->
+        <g data-layer="members">
 
-<line class="truss-member" data-member="AB" x1="120" y1="35" x2="120" y2="125"/>
-<line class="truss-member" data-member="BD" x1="120" y1="125" x2="120" y2="215"/>
-<line class="truss-member" data-member="DF" x1="120" y1="215" x2="120" y2="305"/>
+          <line class="truss-member" data-member="AB"
+            x1="120" y1="35" x2="120" y2="125">
+            <title>Member AB</title>
+          </line>
 
-<line class="truss-member" data-member="BC" x1="120" y1="125" x2="430" y2="125"/>
-<line class="truss-member" data-member="DE" x1="120" y1="215" x2="430" y2="215"/>
-<line class="truss-member" data-member="FG" x1="120" y1="305" x2="430" y2="305"/>
+          <line class="truss-member" data-member="BD"
+            x1="120" y1="125" x2="120" y2="215">
+            <title>Member BD</title>
+          </line>
 
-<line class="truss-member" data-member="CE" x1="430" y1="125" x2="430" y2="215"/>
-<line class="truss-member" data-member="EG" x1="430" y1="215" x2="430" y2="305"/>
+          <line class="truss-member" data-member="DF"
+            x1="120" y1="215" x2="120" y2="305">
+            <title>Member DF</title>
+          </line>
 
-<line class="truss-member" data-member="AC" x1="120" y1="35" x2="430" y2="125"/>
-<line class="truss-member" data-member="BE" x1="120" y1="125" x2="430" y2="215"/>
-<line class="truss-member" data-member="DG" x1="120" y1="215" x2="430" y2="305"/>
+          <line class="truss-member" data-member="BC"
+            x1="120" y1="125" x2="430" y2="125">
+            <title>Member BC</title>
+          </line>
 
-</g>
+          <line class="truss-member" data-member="DE"
+            x1="120" y1="215" x2="430" y2="215">
+            <title>Member DE</title>
+          </line>
 
-<!-- LOADS -->
-<g data-layer="loads">
+          <line class="truss-member" data-member="FG"
+            x1="120" y1="305" x2="430" y2="305">
+            <title>Member FG</title>
+          </line>
 
-<path class="load-line" d="M20 35 H110" marker-end="url(#loadArrow)"/>
-<path class="load-line" d="M20 125 H110" marker-end="url(#loadArrow)"/>
-<path class="load-line" d="M20 215 H110" marker-end="url(#loadArrow)"/>
+          <line class="truss-member" data-member="CE"
+            x1="430" y1="125" x2="430" y2="215">
+            <title>Member CE</title>
+          </line>
 
-<g class="load-label">
-<text x="25" y="20">135 kN</text>
-<text x="25" y="110">135 kN</text>
-<text x="25" y="200">135 kN</text>
-</g>
+          <line class="truss-member" data-member="EG"
+            x1="430" y1="215" x2="430" y2="305">
+            <title>Member EG</title>
+          </line>
 
-</g>
+          <line class="truss-member" data-member="AC"
+            x1="120" y1="35" x2="430" y2="125">
+            <title>Member AC</title>
+          </line>
 
-<!-- SUPPORTS -->
-<g data-layer="supports">
+          <line class="truss-member" data-member="BE"
+            x1="120" y1="125" x2="430" y2="215">
+            <title>Member BE</title>
+          </line>
 
-<!-- Pin support at F -->
-<path class="support-shape" d="M120 305 L100 325 L140 325 Z"/>
-<path class="support-ground"
-d="M94 327 H146
-M98 327 L92 333
-M108 327 L102 333
-M118 327 L112 333
-M128 327 L122 333
-M138 327 L132 333
-M148 327 L142 333"/>
+          <line class="truss-member" data-member="DG"
+            x1="120" y1="215" x2="430" y2="305">
+            <title>Member DG</title>
+          </line>
 
-<!-- Roller support at G -->
-<path class="support-shape" d="M430 305 L410 322 L450 322 Z"/>
-<circle class="support-shape" cx="416" cy="328" r="5"/>
-<circle class="support-shape" cx="430" cy="328" r="5"/>
-<circle class="support-shape" cx="444" cy="328" r="5"/>
+        </g>
 
-<path class="support-ground"
-d="M402 336 H458
-M406 336 L400 342
-M416 336 L410 342
-M426 336 L420 342
-M436 336 L430 342
-M446 336 L440 342
-M456 336 L450 342"/>
+        <!-- Applied horizontal loads -->
+        <g data-layer="loads">
 
-</g>
+          <path class="load-line"
+            d="M20 35 H110"
+            marker-end="url(#loadArrow)"/>
 
-<!-- DIMENSIONS -->
-<g data-layer="dimensions" class="dimension-label">
-<text x="245" y="295">4.5 m</text>
-<text x="50" y="85">2.4 m</text>
-<text x="50" y="175">2.4 m</text>
-<text x="50" y="265">2.4 m</text>
-</g>
+          <path class="load-line"
+            d="M20 125 H110"
+            marker-end="url(#loadArrow)"/>
 
-<!-- JOINT DOTS -->
-<g data-layer="joints">
+          <path class="load-line"
+            d="M20 215 H110"
+            marker-end="url(#loadArrow)"/>
 
-<circle class="joint-dot" data-joint="A" cx="120" cy="35" r="4"/>
-<circle class="joint-dot" data-joint="B" cx="120" cy="125" r="4"/>
-<circle class="joint-dot" data-joint="D" cx="120" cy="215" r="4"/>
-<circle class="joint-dot" data-joint="F" cx="120" cy="305" r="4"/>
+          <g class="load-label">
+            <text x="25" y="20">135 kN</text>
+            <text x="25" y="110">135 kN</text>
+            <text x="25" y="200">135 kN</text>
+          </g>
 
-<circle class="joint-dot" data-joint="C" cx="430" cy="125" r="4"/>
-<circle class="joint-dot" data-joint="E" cx="430" cy="215" r="4"/>
-<circle class="joint-dot" data-joint="G" cx="430" cy="305" r="4"/>
+        </g>
 
-</g>
+        <!-- Supports -->
+        <g data-layer="supports">
 
-<!-- JOINT LABELS -->
-<g class="joint-label" data-layer="joints">
+          <path class="support-shape"
+            d="M120 305 L100 325 L140 325 Z">
+            <title>Pin support at F</title>
+          </path>
 
-<text x="130" y="29">A</text>
-<text x="130" y="119">B</text>
-<text x="130" y="209">D</text>
-<text x="130" y="300">F</text>
+          <path class="support-ground"
+            d="M94 327 H146 M98 327 L92 333 M108 327 L102 333 M118 327 L112 333 M128 327 L122 333 M138 327 L132 333 M148 327 L142 333"/>
 
-<text x="442" y="119">C</text>
-<text x="442" y="209">E</text>
-<text x="442" y="300">G</text>
+          <path class="support-shape"
+            d="M430 305 L410 322 L450 322 Z">
+            <title>Roller support at G</title>
+          </path>
 
-</g>
-</g>
-</svg>
+          <circle class="support-shape" cx="416" cy="328" r="5"/>
+          <circle class="support-shape" cx="430" cy="328" r="5"/>
+          <circle class="support-shape" cx="444" cy="328" r="5"/>
 
-<div class="diagram-tooltip" id="diagramTooltip"
-role="status" aria-live="polite"></div>
-</div>
+          <path class="support-ground"
+            d="M402 336 H458 M406 336 L400 342 M416 336 L410 342 M426 336 L420 342 M436 336 L430 342 M446 336 L440 342 M456 336 L450 342"/>
 
-<!-- CLICKABLE LEGEND -->
-<div class="legend" aria-label="Diagram visibility controls">
+        </g>
 
-<button type="button" data-toggle="members" aria-pressed="true">
-Members
-</button>
+        <!-- Dimensions -->
+        <g data-layer="dimensions" class="dimension-label">
+          <text x="245" y="295">4.5 m</text>
+          <text x="50" y="85">2.4 m</text>
+          <text x="50" y="175">2.4 m</text>
+          <text x="50" y="265">2.4 m</text>
+        </g>
 
-<button type="button" data-toggle="joints" aria-pressed="true">
-Joints &amp; labels
-</button>
+        <!-- Joint markers -->
+        <g data-layer="joints">
 
-<button type="button" data-toggle="loads" aria-pressed="true">
-Loads
-</button>
+          <circle class="joint-dot" data-joint="A"
+            cx="120" cy="35" r="4">
+            <title>Joint A</title>
+          </circle>
 
-<button type="button" data-toggle="supports" aria-pressed="true">
-Supports
-</button>
+          <circle class="joint-dot" data-joint="B"
+            cx="120" cy="125" r="4">
+            <title>Joint B</title>
+          </circle>
 
-<button type="button" data-toggle="dimensions" aria-pressed="true">
-Dimensions
-</button>
+          <circle class="joint-dot" data-joint="D"
+            cx="120" cy="215" r="4">
+            <title>Joint D</title>
+          </circle>
 
-</div>
+          <circle class="joint-dot" data-joint="F"
+            cx="120" cy="305" r="4">
+            <title>Joint F</title>
+          </circle>
 
-<!-- ZOOM AND PAN CONTROLS -->
-<div class="diagram-actions">
+          <circle class="joint-dot" data-joint="C"
+            cx="430" cy="125" r="4">
+            <title>Joint C</title>
+          </circle>
 
-<button type="button" class="diagram-action" id="zoomIn">
-Zoom in +
-</button>
+          <circle class="joint-dot" data-joint="E"
+            cx="430" cy="215" r="4">
+            <title>Joint E</title>
+          </circle>
 
-<button type="button" class="diagram-action" id="zoomOut">
-Zoom out −
-</button>
+          <circle class="joint-dot" data-joint="G"
+            cx="430" cy="305" r="4">
+            <title>Joint G</title>
+          </circle>
 
-<button type="button" class="diagram-action" id="resetView">
-Reset view
-</button>
+        </g>
 
-</div>
+        <!-- Joint labels -->
+        <g class="joint-label" data-layer="joints">
 
-<p class="small">
-Hover over a member or joint for its label.
-Use the mouse wheel or zoom buttons to zoom.
-Drag the diagram to pan.
-Toggle legend items to show or hide diagram elements.
-</p>
+          <text x="130" y="29">A</text>
+          <text x="130" y="119">B</text>
+          <text x="130" y="209">D</text>
+          <text x="130" y="300">F</text>
 
-<p class="small">
-Geometry: 4.5 m span and three 2.4 m vertical intervals.
-Support model: pin at F (left) and vertical roller at G (right).
-</p>
+          <text x="442" y="119">C</text>
+          <text x="442" y="209">E</text>
+          <text x="442" y="300">G</text>
+
+        </g>
+
+      </g>
+    </svg>
+
+    <div class="diagram-tooltip"
+      id="diagramTooltip"
+      role="status"
+      aria-live="polite">
+    </div>
+
+  </div>
+
+  <!-- Interactive legend -->
+  <div class="legend" aria-label="Diagram visibility controls">
+
+    <button type="button"
+      data-toggle="members"
+      aria-pressed="true">
+      Members
+    </button>
+
+    <button type="button"
+      data-toggle="joints"
+      aria-pressed="true">
+      Joints &amp; labels
+    </button>
+
+    <button type="button"
+      data-toggle="loads"
+      aria-pressed="true">
+      Loads
+    </button>
+
+    <button type="button"
+      data-toggle="supports"
+      aria-pressed="true">
+      Supports
+    </button>
+
+    <button type="button"
+      data-toggle="dimensions"
+      aria-pressed="true">
+      Dimensions
+    </button>
+
+  </div>
+
+  <!-- Zoom and pan controls -->
+  <div class="diagram-actions">
+
+    <button type="button"
+      class="diagram-action"
+      id="zoomIn">
+      Zoom in +
+    </button>
+
+    <button type="button"
+      class="diagram-action"
+      id="zoomOut">
+      Zoom out −
+    </button>
+
+    <button type="button"
+      class="diagram-action"
+      id="resetView">
+      Reset view
+    </button>
+
+  </div>
+
+  <p class="small">
+    Hover over a member or joint for its label.
+    Use the mouse wheel or zoom buttons to zoom.
+    Drag the diagram to pan. Toggle legend items to show or hide diagram elements.
+  </p>
+
+  <p class="small">
+    Geometry: 4.5 m span and three 2.4 m vertical intervals.
+    Support model: pin at F (left) and vertical roller at G (right).
+  </p>
 
 </section>
 
-<!-- INPUT VALUES -->
+<!-- Input values -->
 <section class="panel">
-<h2>Input values</h2>
 
-<div class="controls" id="inputs"></div>
+  <h2>Input Values</h2>
 
-<button type="button" class="primary" id="solve">
-Calculate member forces
-</button>
+  <div class="controls" id="inputs"></div>
 
-<p class="small">
-Edit the loads, then calculate again. Units: kN and m.
-</p>
+  <button type="button"
+    class="primary"
+    id="solve">
+    Calculate member forces
+  </button>
 
-<p class="status" id="inputError" role="alert"></p>
+  <p class="small">
+    Edit the loads, then calculate again. Units: kN and m.
+  </p>
+
+  <p class="status" id="inputError" role="alert"></p>
+
 </section>
 
-<!-- REQUESTED FORCES -->
+<!-- Requested results -->
 <section class="panel">
-<h2>Requested member forces</h2>
 
-<div class="result-grid" id="requested">
-<p class="small">Press Calculate to display results.</p>
-</div>
+  <h2>Requested Member Forces</h2>
+
+  <div class="result-grid" id="requested">
+    <p class="small">Press Calculate to display results.</p>
+  </div>
+
 </section>
 
-<!-- REACTIONS AND STEPS -->
+<!-- Reactions and steps -->
 <section class="panel">
-<h2>Support reactions and calculation steps</h2>
 
-<div id="reactions" class="result-grid"></div>
+  <h2>Support Reactions and Calculation Steps</h2>
 
-<div id="steps" class="steps">
-The solver uses joint equilibrium equations
-$\sum F_x=0$ and $\sum F_y=0$ for every joint.
-Positive member force indicates tension;
-negative indicates compression.
-</div>
+  <div id="reactions" class="result-grid"></div>
+
+  <div id="steps" class="steps">
+    The solver uses joint equilibrium equations
+    $\sum F_x=0$ and $\sum F_y=0$ for every joint.
+    Positive member force indicates tension;
+    negative member force indicates compression.
+  </div>
+
 </section>
 
-<!-- ALL MEMBER FORCES -->
+<!-- Complete member force table -->
 <section class="panel">
-<h2>All solved member forces</h2>
 
-<div id="allforces" class="small">
-Results will appear here.
-</div>
+  <h2>All Solved Member Forces</h2>
+
+  <div id="allforces" class="small">
+    Results will appear here.
+  </div>
+
 </section>
 
 </main>
@@ -601,49 +712,49 @@ Results will appear here.
 <script>
 "use strict";
 
-/* ORIGINAL TRUSS GEOMETRY */
+/* Original truss geometry, member connectivity, loads, supports and targets. */
+
 const nodes = [
-{id:"A",x:0,y:7.2},
-{id:"B",x:0,y:4.8},
-{id:"D",x:0,y:2.4},
-{id:"F",x:0,y:0},
-{id:"C",x:4.5,y:4.8},
-{id:"E",x:4.5,y:2.4},
-{id:"G",x:4.5,y:0}
+  {id:"A",x:0,y:7.2},
+  {id:"B",x:0,y:4.8},
+  {id:"D",x:0,y:2.4},
+  {id:"F",x:0,y:0},
+  {id:"C",x:4.5,y:4.8},
+  {id:"E",x:4.5,y:2.4},
+  {id:"G",x:4.5,y:0}
 ];
 
-/* ORIGINAL MEMBER CONNECTIVITY */
 const members = [
-{name:"AB",a:"A",b:"B"},
-{name:"BD",a:"B",b:"D"},
-{name:"DF",a:"D",b:"F"},
-{name:"BC",a:"B",b:"C"},
-{name:"DE",a:"D",b:"E"},
-{name:"FG",a:"F",b:"G"},
-{name:"CE",a:"C",b:"E"},
-{name:"EG",a:"E",b:"G"},
-{name:"AC",a:"A",b:"C"},
-{name:"BE",a:"B",b:"E"},
-{name:"DG",a:"D",b:"G"}
+  {name:"AB",a:"A",b:"B"},
+  {name:"BD",a:"B",b:"D"},
+  {name:"DF",a:"D",b:"F"},
+  {name:"BC",a:"B",b:"C"},
+  {name:"DE",a:"D",b:"E"},
+  {name:"FG",a:"F",b:"G"},
+  {name:"CE",a:"C",b:"E"},
+  {name:"EG",a:"E",b:"G"},
+  {name:"AC",a:"A",b:"C"},
+  {name:"BE",a:"B",b:"E"},
+  {name:"DG",a:"D",b:"G"}
 ];
 
-/* ORIGINAL LOADS */
 const loadDefs = [
-{node:"A",label:"Load at A (kN)",value:135,fx:1},
-{node:"B",label:"Load at B (kN)",value:135,fx:1},
-{node:"D",label:"Load at D (kN)",value:135,fx:1}
+  {node:"A",label:"Load at A (kN)",value:135,fx:1},
+  {node:"B",label:"Load at B (kN)",value:135,fx:1},
+  {node:"D",label:"Load at D (kN)",value:135,fx:1}
 ];
 
-/* ORIGINAL SUPPORTS */
 const supports = [
-{node:"F",axis:"x"},
-{node:"F",axis:"y"},
-{node:"G",axis:"y"}
+  {node:"F",axis:"x"},
+  {node:"F",axis:"y"},
+  {node:"G",axis:"y"}
 ];
 
 const targets = ["DG","EG"];
 
-/* CREATE INPUT FIELDS */
+
+/* Create input fields safely. */
+
 const inputRoot = document.getElementById("inputs");
 
 loadDefs.forEach((definition,index) => {
@@ -663,13 +774,17 @@ loadDefs.forEach((definition,index) => {
   input.value = String(definition.value);
   input.required = true;
 
+  input.setAttribute("aria-label",definition.label);
+
   label.appendChild(input);
   wrapper.appendChild(label);
   inputRoot.appendChild(wrapper);
 
 });
 
-/* ORIGINAL GAUSSIAN ELIMINATION SOLVER */
+
+/* Gaussian elimination solver. */
+
 function solveLinear(A,b) {
 
   const n = b.length;
@@ -716,9 +831,12 @@ function solveLinear(A,b) {
   }
 
   return M.map(row=>row[n]);
+
 }
 
-/* CALCULATION FUNCTION */
+
+/* Main calculation function. */
+
 function calculate() {
 
   const ns=nodes.map(node=>({...node}));
@@ -727,17 +845,16 @@ function calculate() {
 
     node:load.node,
 
-    fx:Number(
-      document.getElementById("load"+index).value
-    )*(load.fx||0),
+    fx:Number(document.getElementById("load"+index).value)*(load.fx||0),
 
-    fy:Number(
-      document.getElementById("load"+index).value
-    )*(load.fy||0),
+    fy:Number(document.getElementById("load"+index).value)*(load.fy||0),
 
     label:load.label
 
   }));
+
+
+  /* Validate numerical input values. */
 
   if (ld.some((load,index) => {
 
@@ -755,27 +872,29 @@ function calculate() {
 
   }
 
+
+  /* Create unknown member forces and support reactions. */
+
   const unknowns=members.map(member=>"M:"+member.name)
-    .concat(
-      supports.map(support=>"R:"+support.node+":"+support.axis)
-    );
+    .concat(supports.map(support=>"R:"+support.node+":"+support.axis));
 
   const A=[];
   const b=[];
+
+
+  /* Apply equilibrium equations at every joint. */
 
   ns.forEach(node=>{
 
     for (const axis of ["x","y"]) {
 
       const row=Array(unknowns.length).fill(0);
+
       let external=0;
 
       members.forEach((member,index)=>{
 
-        if (
-          member.a!==node.id &&
-          member.b!==node.id
-        ) return;
+        if (member.a!==node.id && member.b!==node.id) return;
 
         const adjacent=ns.find(item=>
           item.id===(member.a===node.id?member.b:member.a)
@@ -789,24 +908,31 @@ function calculate() {
           throw Error("A member has zero length.");
         }
 
+        /*
+          IMPORTANT:
+          Keep this sign factor.
+          It accounts for the member direction at each joint.
+        */
+
         const sign=member.a===node.id?1:-1;
 
-        row[index]=sign*(
-          axis==="x"?dx/length:dy/length
-        );
+        row[index]=sign*(axis==="x"?dx/length:dy/length);
 
       });
 
+
+      /* Include support reactions. */
+
       supports.forEach((support,index)=>{
 
-        if (
-          support.node===node.id &&
-          support.axis===axis
-        ) {
+        if (support.node===node.id && support.axis===axis) {
           row[members.length+index]=1;
         }
 
       });
+
+
+      /* Include external loads. */
 
       ld.forEach(load=>{
 
@@ -823,10 +949,16 @@ function calculate() {
 
   });
 
+
+  /* Solve simultaneous equilibrium equations. */
+
   const solution=solveLinear(A,b);
 
   const fmt=value=>
     Math.abs(value)<0.00005?0:value;
+
+
+  /* Map calculated member forces. */
 
   const forceMap=Object.fromEntries(
     members.map((member,index)=>[
@@ -835,15 +967,19 @@ function calculate() {
     ])
   );
 
+
+  /* Map support reactions. */
+
   const reactionMap=supports.map((support,index)=>({
 
     name:support.node+" "+support.axis.toUpperCase(),
 
-    value:fmt(
-      solution[members.length+index]
-    )
+    value:fmt(solution[members.length+index])
 
   }));
+
+
+  /* Display requested member forces. */
 
   document.getElementById("requested").innerHTML=
     targets.map(target=>{
@@ -860,6 +996,9 @@ function calculate() {
 
     }).join("");
 
+
+  /* Display support reactions. */
+
   document.getElementById("reactions").innerHTML=
     reactionMap.map(reaction=>`
 
@@ -870,11 +1009,20 @@ function calculate() {
 
     `).join("");
 
+
+  /* Display all member forces. */
+
   document.getElementById("allforces").innerHTML=
 
-    "<table><thead>"+
-    "<tr><th>Member</th><th>Force (kN)</th><th>Nature</th></tr>"+
-    "</thead><tbody>"+
+    "<table>" +
+    "<thead>" +
+    "<tr>" +
+    "<th>Member</th>" +
+    "<th>Force (kN)</th>" +
+    "<th>Nature</th>" +
+    "</tr>" +
+    "</thead>" +
+    "<tbody>" +
 
     members.map(member=>{
 
@@ -888,37 +1036,50 @@ function calculate() {
         </tr>
       `;
 
-    }).join("")+
+    }).join("") +
 
     "</tbody></table>";
 
+
+  /* Calculation explanation. */
+
   document.getElementById("steps").innerHTML=
 
-    "1. Model each truss member as a two-force member.<br>"+
-    "2. Resolve each member force into horizontal and vertical components using its direction cosines.<br>"+
-    "3. Apply $\\sum F_x=0$ and $\\sum F_y=0$ at every joint.<br>"+
-    "4. Solve the simultaneous equilibrium equations for all member forces and support reactions.<br>"+
-    "5. Positive result = tension; negative result = compression.<br><br>"+
+    "1. Model each truss member as a two-force member.<br>" +
+
+    "2. Resolve each member force into horizontal and vertical components using its direction cosines.<br>" +
+
+    "3. Apply $\\sum F_x=0$ and $\\sum F_y=0$ at every joint.<br>" +
+
+    "4. Solve the simultaneous equilibrium equations for all member forces and support reactions.<br>" +
+
+    "5. Positive result = tension; negative result = compression.<br><br>" +
+
     "This is a joint-equilibrium matrix solution of the complete truss, which provides the requested member forces without needing to isolate a section manually. Values are displayed to 3 decimal places; calculations retain full JavaScript precision.";
+
+
+  /* Render mathematical expressions in the calculation steps. */
 
   if (window.renderMathInElement) {
 
-    renderMathInElement(
-      document.getElementById("steps"),
-      {
-        delimiters:[
-          {left:"$$",right:"$$",display:true},
-          {left:"$",right:"$",display:false}
-        ],
-        throwOnError:false
-      }
-    );
+    renderMathInElement(document.getElementById("steps"), {
+
+      delimiters:[
+        {left:"$$",right:"$$",display:true},
+        {left:"$",right:"$",display:false}
+      ],
+
+      throwOnError:false
+
+    });
 
   }
 
 }
 
-/* CALCULATE BUTTON */
+
+/* Calculate button and error handling. */
+
 document.getElementById("solve").addEventListener("click",()=>{
 
   const error=document.getElementById("inputError");
@@ -931,8 +1092,7 @@ document.getElementById("solve").addEventListener("click",()=>{
   } catch (exception) {
 
     error.textContent=
-      exception.message ||
-      "Unable to calculate. Check the input values.";
+      exception.message || "Unable to calculate. Check the input values.";
 
     document.getElementById("requested").innerHTML=
       '<p class="error">Calculation could not be completed.</p>';
@@ -941,19 +1101,22 @@ document.getElementById("solve").addEventListener("click",()=>{
 
 });
 
-/* INITIAL CALCULATION */
+
+/* Initial calculation using default values. */
+
 try {
 
   calculate();
 
 } catch (exception) {
 
-  document.getElementById("inputError").textContent=
-    exception.message;
+  document.getElementById("inputError").textContent=exception.message;
 
 }
 
-/* LEGEND TOGGLES */
+
+/* Legend visibility toggles. */
+
 document.querySelectorAll("[data-toggle]").forEach(button=>{
 
   button.addEventListener("click",()=>{
@@ -963,13 +1126,10 @@ document.querySelectorAll("[data-toggle]").forEach(button=>{
     const currentlyVisible=
       button.getAttribute("aria-pressed")==="true";
 
-    document.querySelectorAll(
-      `[data-layer="${layerName}"]`
-    ).forEach(layer=>{
-
-      layer.hidden=currentlyVisible;
-
-    });
+    document.querySelectorAll(`[data-layer="${layerName}"]`)
+      .forEach(layer=>{
+        layer.hidden=currentlyVisible;
+      });
 
     button.setAttribute(
       "aria-pressed",
@@ -980,8 +1140,11 @@ document.querySelectorAll("[data-toggle]").forEach(button=>{
 
 });
 
-/* ZOOM AND PAN */
+
+/* Diagram zoom and pan. */
+
 const svg=document.getElementById("trussDiagram");
+
 const tooltip=document.getElementById("diagramTooltip");
 
 const initialView={
@@ -992,7 +1155,9 @@ const initialView={
 };
 
 let view={...initialView};
+
 let drag=null;
+
 
 function applyView() {
 
@@ -1002,6 +1167,7 @@ function applyView() {
   );
 
 }
+
 
 function zoomAt(factor,clientX,clientY) {
 
@@ -1036,6 +1202,9 @@ function zoomAt(factor,clientX,clientY) {
 
 }
 
+
+/* Mouse wheel zoom. */
+
 svg.addEventListener("wheel",event=>{
 
   event.preventDefault();
@@ -1048,11 +1217,12 @@ svg.addEventListener("wheel",event=>{
 
 },{passive:false});
 
+
+/* Drag to pan. */
+
 svg.addEventListener("pointerdown",event=>{
 
-  if (
-    event.target.closest(".truss-member,.joint-dot")
-  ) return;
+  if (event.target.closest(".truss-member,.joint-dot")) return;
 
   drag={
     x:event.clientX,
@@ -1067,34 +1237,42 @@ svg.addEventListener("pointerdown",event=>{
 
 });
 
+
 svg.addEventListener("pointermove",event=>{
 
   if (!drag) return;
 
   const rect=svg.getBoundingClientRect();
 
-  view.x=drag.viewX-
+  view.x=
+    drag.viewX-
     (event.clientX-drag.x)*(view.width/rect.width);
 
-  view.y=drag.viewY-
+  view.y=
+    drag.viewY-
     (event.clientY-drag.y)*(view.height/rect.height);
 
   applyView();
 
 });
 
+
 function stopPan() {
 
   drag=null;
+
   svg.classList.remove("is-panning");
 
 }
+
 
 svg.addEventListener("pointerup",stopPan);
 svg.addEventListener("pointercancel",stopPan);
 svg.addEventListener("lostpointercapture",stopPan);
 
-/* ZOOM BUTTONS */
+
+/* Zoom buttons. */
+
 document.getElementById("zoomIn").addEventListener("click",()=>{
 
   const rect=svg.getBoundingClientRect();
@@ -1106,6 +1284,7 @@ document.getElementById("zoomIn").addEventListener("click",()=>{
   );
 
 });
+
 
 document.getElementById("zoomOut").addEventListener("click",()=>{
 
@@ -1119,20 +1298,28 @@ document.getElementById("zoomOut").addEventListener("click",()=>{
 
 });
 
+
+/* Reset diagram view. */
+
 document.getElementById("resetView").addEventListener("click",()=>{
 
   view={...initialView};
+
   applyView();
 
 });
 
-/* HOVER TOOLTIPS */
+
+/* Hover tooltip for members and joints. */
+
 function showTooltip(event,message) {
 
   const wrap=document.getElementById("diagramWrap");
+
   const rect=wrap.getBoundingClientRect();
 
   tooltip.textContent=message;
+
   tooltip.style.display="block";
 
   const x=Math.min(
@@ -1146,11 +1333,14 @@ function showTooltip(event,message) {
   );
 
   tooltip.style.left=Math.max(8,x)+"px";
+
   tooltip.style.top=y+"px";
 
 }
 
-/* MEMBER TOOLTIP */
+
+/* Member hover events. */
+
 svg.querySelectorAll("[data-member]").forEach(element=>{
 
   const member=element.dataset.member;
@@ -1169,7 +1359,9 @@ svg.querySelectorAll("[data-member]").forEach(element=>{
 
 });
 
-/* JOINT TOOLTIP */
+
+/* Joint hover events. */
+
 svg.querySelectorAll("[data-joint]").forEach(element=>{
 
   const joint=element.dataset.joint;
